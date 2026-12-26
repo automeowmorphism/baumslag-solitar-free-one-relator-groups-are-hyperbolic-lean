@@ -6,9 +6,8 @@ import Gersten.System.Competing
 /-!
 # No periodic lines in the support
 
-This file proves `exp:no-periodic` and the second part of `exp:support`. It also proves
-`exp:carrier-periodic` and the first part of `exp:support`, for path stabilizers in place of
-carriers.
+This file proves `exp:no-periodic`, `exp:carrier-periodic` for path stabilizers in place of maximal
+carriers, and a part of `exp:support`.
 -/
 
 public section
@@ -49,8 +48,8 @@ private lemma IsSystem.exists_smul_eq (hS : IsSystem f t height) {l r : ℕ} {E 
   rw [this, limitSet_bot] at e₁
   exact e₁
 
-/-- `exp:carrier-periodic`. If a support line has both ends in the limit set of a path stabilizer,
-then the support contains a periodic line. -/
+/-- `exp:carrier-periodic`, for path stabilizers in place of maximal carriers. If a support line has
+both ends in the limit set of a path stabilizer, then the support contains a periodic line. -/
 theorem IsStationary.exists_periodic_of_mem_pathStab (hbr : BrinkmannExpansion)
     (hS : IsSystem f t height) (hμ : IsStationary f t μ) (hE : IsPath f t E)
     (hcyc : ∀ n, ¬IsCyclic (windowStab n n E)) (hp : p ∈ supportLines μ)
@@ -478,7 +477,7 @@ theorem IsStationary.notMem_limitSet_pathStab (hbr : BrinkmannExpansion)
     exact hμ.smul_ne hbr hS hp'' hg hgp
   exact ⟨key (swap_mem_supportLines hp), key hp⟩
 
-/-- `exp:support`, the second assertion. No end of a support line is rational. -/
+/-- `exp:support`, the assertion on rational ends. No end of a support line is rational. -/
 theorem IsStationary.not_isRational (hbr : BrinkmannExpansion) (hS : IsSystem f t height)
     (hμ : IsStationary f t μ) (hp : p ∈ supportLines μ) : ¬p.1.IsRational ∧ ¬p.2.IsRational := by
   have key {p : Flow ι × Flow ι} (hp : p ∈ supportLines μ) : ¬p.2.IsRational := by

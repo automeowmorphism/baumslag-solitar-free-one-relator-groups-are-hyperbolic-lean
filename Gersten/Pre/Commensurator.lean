@@ -396,9 +396,9 @@ private lemma lt_of_conj {g x : G} (hg : d 1 (g * g) = 2 * d 1 g) (hx : x ∈ V)
 
 end IsTreeDist
 
-/-- `pre:elliptic-commensurator`. An element `g` that lies in no conjugate of the vertex group acts
-hyperbolically on the Bass–Serre tree. If `g` conjugates a power of an elliptic element `a` to a
-power of `a`, then there is a Baumslag–Solitar subgroup. -/
+/-- `pre:elliptic-commensurator`, for HNN extensions. An element `g` that lies in no conjugate of
+the vertex group acts hyperbolically on the Bass–Serre tree. If `g` conjugates a power of an
+elliptic element `a` to a power of `a`, then there is a Baumslag–Solitar subgroup. -/
 theorem not_bsFree_of_commensurates {A B : Subgroup H} (φ : A ≃* B) (hH : IsHyperbolic H)
     (htf : ∀ h : H, IsOfFinOrder h → h = 1) {a : H} (ha : a ≠ 1) {g : HNNExtension H A B φ}
     (hg : ∀ x h, x * g * x⁻¹ ≠ HNNExtension.of h) {p q : ℤ} (hp : p ≠ 0) (hq : q ≠ 0)

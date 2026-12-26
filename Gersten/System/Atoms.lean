@@ -51,8 +51,8 @@ private lemma Current.measure_smul_singleton (μ : Current ι) (g : FreeGroup ι
   ext x
   simp
 
-/-- `stat:atomic-axis`. Atoms are periodic axes, and up to translation there are only finitely many
-axes that carry an atom of mass at least `m` in a current of mass at most `C`. -/
+/-- Part of `stat:atomic-axis`. Atoms are periodic axes, and up to translation there are only
+finitely many axes that carry an atom of mass at least `m` in a current of mass at most `C`. -/
 lemma exists_finite_atoms (C : ℝ≥0) {m : ℝ≥0∞} (hm : m ≠ 0) : ∃ Ω : Set (Flow ι), Ω.Finite ∧
     ∀ (μ : Current ι) (p : Flow ι × Flow ι), μ.mass ≤ C → Flow.IsLine p → m ≤ μ.toMeasure {p} →
       p.1.IsRational ∧ ∃ g : FreeGroup ι, g • p.1 ∈ Ω := by

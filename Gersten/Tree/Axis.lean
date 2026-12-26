@@ -179,7 +179,7 @@ lemma pow_mul_mem_hull {p q : Flow ι} (h : IsAxis z r s) (hx : x ∈ hull r s) 
   rw [pow_add, mul_assoc, len_mul_left, ← mul_assoc, ← pow_add, hlen x hx, hlen x hx, hlen x hx,
     add_mul]
 
-/-- `exp:period-pullback`. If the axis of `z` shares `m` periods with a line, then after an
+/-- Part of `exp:period-pullback`. If the axis of `z` shares `m` periods with a line, then after an
 automorphism `ψ` the images share at least `m - C` periods. -/
 lemma exists_pullback (ψ : MulAut (FreeGroup ι)) : ∃ C : ℕ, ∀ {z : FreeGroup ι} {r s p q : Flow ι}
     {x : FreeGroup ι} {m : ℕ}, IsAxis z r s → x ∈ hull r s → x ∈ hull p q →

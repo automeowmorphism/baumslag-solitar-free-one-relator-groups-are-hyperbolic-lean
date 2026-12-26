@@ -36,7 +36,7 @@ structure IsTrajectory (φ : A ≃* B) (e : FreeGroup ι ≃* A) (D : Finset H) 
   transition s : IsTransition φ e (ε s) (ε (s + 1)) (d s) (μ s) (μ (s + 1))
 
 omit [Finite ι] [DecidableEq ι] in
-/-- `ann:finite-types`. Up to the double coset, only finitely many bridges are needed. -/
+/-- Part of `ann:finite-types`. Up to the double coset, only finitely many bridges are needed. -/
 private lemma exists_types {φ : A ≃* B} (e : FreeGroup ι ≃* A) (h : IsRestricted A B φ) :
     ∃ D : Finset H, ∀ ε δ a, IsEssential φ e ε δ a →
       (edge φ e ε).range ⊓ MulAut.conj a • (edge φ e (!δ)).range ≠ ⊥ →
@@ -148,7 +148,7 @@ private lemma exists_limit {φ : A ≃* B} {e : FreeGroup ι ≃* A} {D : Finset
     | pred s ih => rwa [Ne, hiff, sub_add_cancel]
   · exact le_of_tendsto (hμ' s).mass ((h s).mono fun _ h ↦ h.mass_le)
 
-/-- `ann:trajectory` -/
+/-- `ann:trajectory`, without the exponential lower bound. -/
 theorem exists_isTrajectory (hflare : AnnularFlaring) {H : Type} [Group H] {A B : Subgroup H}
     {φ : A ≃* B} {ι : Type} [Finite ι] [DecidableEq ι] (e : FreeGroup ι ≃* A)
     (h : IsRestricted A B φ) (hG : ¬IsHyperbolic (HNNExtension H A B φ)) :

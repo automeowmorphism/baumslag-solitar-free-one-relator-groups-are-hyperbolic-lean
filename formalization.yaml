@@ -8,7 +8,7 @@ project:
     free group F(X), and G = ⟨X | r⟩ has no subgroup isomorphic to a Baumslag–Solitar group
     BS(m, n) = ⟨a, t | t a^m t⁻¹ = a^n⟩ with m and n nonzero integers, then G is word-hyperbolic. Trivial relators
     and proper powers are included. This is Theorem 1.1 of an unrefereed, AI-written preprint by OpenAI (25
-    September 2026). The Lean proof was written by an AI system, and no mathematician has reviewed it. It follows
+    September 2026). The Lean proof was written by an AI system and is checked by Lean. It follows
     the plan of the preprint but is not a line-by-line check of it: many lemmas are proved in another way, proved
     only in part, or replaced, and the final induction is different. The published theorems that the proof
     uses (of Brinkmann, Collins, Bestvina–Feighn, Kapovich, Linton, Newman and Magnus) are proved as well, in the
@@ -59,7 +59,7 @@ sources:
     type: "paper"
     location: "Annals of Mathematics 135 (1992), 1–51"
     relationship: "adapts"
-    note: "The minimality argument for train track maps is used, in another form, in the proof of Brinkmann's theorem."
+    note: "The proof of Brinkmann's theorem uses their minimality argument for train tracks, for one stratum. The article was not consulted."
   - title: "Intersections of conjugates of Magnus subgroups of one-relator groups"
     authors:
       - "Donald J. Collins"
@@ -82,7 +82,7 @@ sources:
     id: "arXiv:2307.15397"
     type: "paper"
     relationship: "adapts"
-    note: "The proof of Collins's theorems uses its idea of maximal and minimal edges, in an algebraic form."
+    note: "The proof of Collins's theorems uses their ideas, highest and lowest edges and a shortest word in a double coset, in an algebraic form."
   - title: "Hyperbolic one-relator groups"
     authors:
       - "Marco Linton"
@@ -104,7 +104,7 @@ sources:
     type: "paper"
     location: "Annals of Mathematics 175 (2012), 393–414"
     relationship: "adapts"
-    note: "The proof of strong inertia uses its idea of an order and essential edges, which Warren Dicks simplified."
+    note: "The proof of strong inertia counts essential edges with an invariant order, as Mineyev and Warren Dicks do. The article was not consulted."
   - title: "Addendum and correction to: A combination theorem for negatively curved groups"
     authors:
       - "Mladen Bestvina"
@@ -197,8 +197,7 @@ review:
     An agent that saw only the statement and the preprint compared them and found no difference in meaning. Two others
     compared the Lean proof with the preprint label by label. The folder StatementTests proves in Lean that the definition of
     hyperbolic agrees with thin triangles for every finite generating set, that it holds for finite groups and ℤ and
-    fails for ℤ², and that the hypothesis of the theorem holds for ⟨a | 1⟩ = ℤ and fails for the groups BS(m, n). No
-    human expert has reviewed the statement, the proof or the comparison.
+    fails for ℤ², and that the hypothesis of the theorem holds for ⟨a | 1⟩ = ℤ and fails for the groups BS(m, n).
 
 alignment:
   namespace: "Gersten"

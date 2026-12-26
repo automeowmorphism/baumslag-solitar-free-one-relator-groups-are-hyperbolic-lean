@@ -325,7 +325,7 @@ private lemma PreservesEdge.step (hf : Function.Injective f) (hμ : μ.IsLine) {
   rw [this]
   group
 
-/-- `stat:transfers`. Transfer along a window preserves a stationary current. -/
+/-- Part of `stat:transfers`. Transfer along a window preserves a stationary current. -/
 theorem IsStationary.comap_eq (hS : IsSystem f t height) (hμ : IsStationary f t μ) {l r : ℕ}
     {E : ℤ → G ⧸ f.range} (hE : IsWindow f t l r E) {s : ℤ} (hs : s ∈ Set.Icc (-l : ℤ) r) {h : G}
     (hEs : E s = h) {k : ℕ} {a b : FreeGroup (Fin k) →* FreeGroup ι} (ha : Function.Injective a)
@@ -500,7 +500,7 @@ private lemma mem_limitSet_windowStab {l r : ℕ} {E : ℤ → G ⧸ f.range} {�
   obtain ⟨K, -, hξK, hK⟩ := key (Finset.Icc (-l : ℤ) r) (by simpa using h)
   exact Flow.limitSet_mono (fun x hx s hs ↦ hK x hx s (by simpa using hs)) hξK
 
-/-- `stat:windows` -/
+/-- Part of `stat:windows` -/
 private lemma IsStationary.ae_exists_isTrajectoryOf (hS : IsSystem f t height)
     (hμ : IsStationary f t μ) :
     ∀ᵐ p ∂μ.toMeasure, ∃ E : ℤ → G ⧸ f.range, IsTrajectoryOf t μ E p := by

@@ -63,7 +63,7 @@ private lemma isWordQuasiconvex_conj (hL : L.IsWordQuasiconvex) (g : H) :
     (by rw [SimpleGraph.Walk.support_map]; exact List.mem_map_of_mem hv)
   exact ⟨e x, hmem.mpr (by simpa using hx), by simpa [hd] using hvx⟩
 
-/-- `pre:quasiconvex-intersection` -/
+/-- Part of `pre:quasiconvex-intersection` -/
 theorem fg_inf_conj (hH : IsHyperbolic H) (hK : K.IsWordQuasiconvex) (hL : L.IsWordQuasiconvex)
     (g : H) : (K ⊓ MulAut.conj g • L).FG := by
   have hG := isHyperbolic_iff.mp hH

@@ -52,15 +52,15 @@ remarks and corollaries, and those are not formalized.
 
 | Theorem | Lean statement | Lean proof |
 |---|---|---|
-| Brinkmann, atoroidal automorphisms expand | as published | Another route. Brinkmann uses improved relative train tracks. Lean uses induction on the rank and a train track map for one stratum. The train track map comes from the minimality argument of Bestvina and Handel (*Train tracks and automorphisms of free groups*, 1992). |
-| Collins, intersections with conjugates | as published, for finite alphabets | Another route: extreme edges of cells and chains in the Cayley graph. The extreme edges are an idea of Howie and Short (*Generalising Collins' Theorem*, 2023), who use pictures. Here it has an algebraic form. Like Collins, the proof uses induction on the relator. |
+| Brinkmann, atoroidal automorphisms expand | as published | Another route. Brinkmann uses improved relative train tracks. Lean uses induction on the rank and a train track map for one stratum. The train track map comes from the minimality argument of Bestvina and Handel (*Train tracks and automorphisms of free groups*, 1992), with all folds done in one step. |
+| Collins, intersections with conjugates | as published, for finite alphabets | Another route: extreme edges of cells and chains in the Cayley graph. Highest and lowest edges and a shortest word in a double coset are ideas of Howie and Short (*Generalising Collins' Theorem*, 2023), who use pictures. Here they have an algebraic form. Like Collins, the proof uses induction on the relator. |
 | Collins, intersections | weaker: at most one extra generator, without the free product | Same proof as the previous one. The article with the original proof (Collins, *Intersections of Magnus subgroups of one-relator groups*, 2004) could not be obtained, so the routes were not compared. |
 | Bestvina–Feighn and Kapovich, annular flaring (`ann:external-flaring`) | special case: one vertex, one loop, free edge group of finite rank | Another route: minimal matchings and integrals over closed paths, without diagrams. |
 | Linton, strong inertia | the case that is used | Another route: a bi-invariant order and essential edges, as Mineyev and Dicks use them for the Hanna Neumann conjecture. It also uses the first theorem of Collins. |
 | Linton, quasiconvexity | as published, for finite alphabets | Another route. This separate statement is not used by the main theorem, which has quasiconvexity in its induction. |
 | Newman, McCool–Schupp, spelling theorem | weaker than the source | Follows McCool and Schupp, with other covers and with amalgams in place of an HNN extension. |
 | Finite Dehn presentations are hyperbolic (Bridson–Haefliger) | one direction | Dehn's algorithm bounds an integral over closed paths. The book could not be obtained and was not compared. |
-| Freiheitssatz; torsion in one-relator groups | what is used | Proved in PaperLib. |
+| Freiheitssatz; one-relator groups are torsion-free if the relator is not a proper power | what is used | Proved in PaperLib. |
 
 ## Lemma by lemma
 

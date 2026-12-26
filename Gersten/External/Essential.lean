@@ -13,7 +13,8 @@ sides. Then an edge kills at most one vertex, and if `A` is infinite, every vert
 number of orbits of essential edges is the number of orbits of edges minus the number of orbits of
 vertices.
 
-The idea is due to Mineyev and Dicks, who used it for the Hanna Neumann conjecture.
+Counting essential edges with an invariant order is the method of Mineyev and Dicks for the Hanna
+Neumann conjecture.
 -/
 
 @[expose] public section

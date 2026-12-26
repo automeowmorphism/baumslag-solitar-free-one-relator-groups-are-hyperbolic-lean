@@ -339,9 +339,9 @@ private lemma IsSystem.fg_pathStab (hS : IsSystem f t height) (hE : IsPath f t E
   rw [mul_assoc, h]
   simp
 
-/-- `car:return`. A path with a nontrivial stabilizer, all of whose windows have a noncyclic
-stabilizer, is periodic: some `v` of positive height translates it along itself. Its stabilizer is
-finitely generated and not cyclic. -/
+/-- A replacement for `car:return`. A path with a nontrivial stabilizer, all of whose windows have a
+noncyclic stabilizer, is periodic: some `v` of positive height translates it along itself. Its
+stabilizer is finitely generated and not cyclic. -/
 theorem IsSystem.exists_return (hS : IsSystem f t height) (hE : IsPath f t E)
     (hcyc : ∀ n, ¬IsCyclic (windowStab n n E)) (hne : pathStab E ≠ ⊥) :
     ¬IsCyclic (pathStab E) ∧ (pathStab E).FG ∧

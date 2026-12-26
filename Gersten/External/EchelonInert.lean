@@ -14,6 +14,7 @@ We compare the letters of `Y` as smaller than the others. Then the essential edg
 different orbits have different letters. An essential edge of `H ∩ p⁻¹Sp` is essential for `H`, and
 its translate by `p` is essential for `S`, so the orbits of these edges, over all double cosets,
 embed into the orbits of essential edges of `S`. This gives strong inertia.
+The method is that of Mineyev and Dicks for the Hanna Neumann conjecture.
 -/
 
 public section

@@ -8,8 +8,9 @@ import Mathlib.Order.WellFoundedSet
 /-!
 # Highest edges
 
-A closed path bounds a combination of translates of `ρ`. The highest edges of a maximal translate
-do not cancel, so the path passes them.
+A closed path bounds a combination of translates of `ρ`. The highest edges of a maximal translate do
+not cancel, so the path passes them. Howie and Short use highest edges of discs in pictures in the
+same way.
 -/
 
 public section

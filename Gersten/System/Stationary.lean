@@ -234,7 +234,7 @@ private lemma not_isCyclic {e : FreeGroup ι ≃* A} {ε δ : Bool} {d : H} {μ 
     exact measure_union_null h1 hae
   exact h0 (measure_mono_null (Set.subset_univ _) h2)
 
-/-- `stat:stationary` -/
+/-- `stat:stationary`, in the form that we use. -/
 theorem IsTrajectory.exists_isStationary {e : FreeGroup ι ≃* A} {D C μ ε d}
     (hR : IsRestricted A B φ) (hBS : BSFree (HNNExtension H A B φ))
     (h : IsTrajectory φ e D C μ ε d) :

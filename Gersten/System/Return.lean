@@ -9,9 +9,9 @@ import Gersten.Current.Length
 # The return automorphism
 
 The stabilizer `M` of a periodic path carries an automorphism, conjugation by the element that
-translates the path. This file proves versions of `car:expansion` and `car:zero-mass` for `M`: a
-power of the automorphism expands every element in one of the two directions, and therefore a
-stationary current gives no mass to the lines of `M`.
+translates the path. This file proves a part of `car:expansion`, and `car:zero-mass` for path
+stabilizers in place of maximal carriers: a power of the automorphism expands every element in one
+of the two directions, and therefore a stationary current gives no mass to the lines of `M`.
 -/
 
 public section
@@ -105,7 +105,7 @@ private lemma pow_expand (hl : 1 < l)
 
 end Expansion
 
-/-- `car:expansion` and `car:zero-mass` -/
+/-- Part of `car:expansion`, and `car:zero-mass` for path stabilizers. -/
 theorem IsStationary.exists_isReturn (hbr : BrinkmannExpansion) (hS : IsSystem f t height)
     (hμ : IsStationary f t μ) {E : ℤ → G ⧸ f.range} (hE : IsPath f t E)
     (hcyc : ∀ n, ¬IsCyclic (windowStab n n E)) (hne : pathStab E ≠ ⊥) :

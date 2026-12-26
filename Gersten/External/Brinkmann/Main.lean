@@ -11,7 +11,8 @@ import Mathlib.Tactic.Ring
 
 An automorphism of a free group of finite rank without periodic conjugacy classes expands words in
 one of the two directions. The proof is by induction on the rank. It uses one stratum with a train
-track map, whose existence is `TopStratumExists`.
+track map, whose existence is `TopStratumExists`. The train track comes from the minimality argument
+of Bestvina and Handel, *Train tracks and automorphisms of free groups* (1992).
 -/
 
 @[expose] public section

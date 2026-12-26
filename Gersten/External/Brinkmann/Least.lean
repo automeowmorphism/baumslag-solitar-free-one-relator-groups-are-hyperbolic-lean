@@ -21,9 +21,6 @@ import Mathlib.Tactic.Ring
 
 There is a least factor `L` for the automorphism `α`. It is attained by a tree with an irreducible
 matrix.
-
-That a least factor gives a train track map is an idea of Bestvina and Handel, *Train tracks and
-automorphisms of free groups*.
 -/
 
 @[expose] public section

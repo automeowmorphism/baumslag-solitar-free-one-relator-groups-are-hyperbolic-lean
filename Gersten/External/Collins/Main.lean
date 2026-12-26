@@ -7,8 +7,9 @@ import Gersten.External.Collins.Selection
 /-!
 # Collins's theorems on letter subgroups
 
-The proof follows extreme edges of cells. This idea is from Howie and Short, *Generalising Collins'
-Theorem*, who use pictures. Here it has an algebraic form.
+The proof uses ideas of Howie and Short, *Generalising Collins' Theorem* (arXiv:2307.15397), in an
+algebraic form: an order that selects highest and lowest edges, and a shortest word in a double
+coset.
 -/
 
 public section

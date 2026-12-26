@@ -151,7 +151,7 @@ private lemma exists_zpow_eq {ξ : Flow ι} (hξ : ξ.IsEnd) {c c' : FreeGroup �
   rintro rfl
   exact hc' ((pow_eq_one_iff_left (by omega)).mp (hp.symm.trans (zpow_zero c)))
 
-/-- `stat:repetition` -/
+/-- `stat:repetition`, in the form that we use. -/
 theorem not_bsFree_of_isLink (hR : IsRestricted A B φ) {ε : ℕ → Bool} {a : ℕ → H}
     {ξ : ℕ → Flow ι} (h : ∀ s, IsLink φ e (ε s) (ε (s + 1)) (a s) (ξ s) (ξ (s + 1))) {i j : ℕ}
     (hij : i < j) (hε : ε i = ε j) {q : FreeGroup ι} (hq : q • ξ j = ξ i) :

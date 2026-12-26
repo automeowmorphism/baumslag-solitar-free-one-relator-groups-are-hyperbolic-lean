@@ -15,6 +15,7 @@ import Mathlib.Tactic.Ring
 # No turns for the least factor
 
 If `L > 1` is the least factor, then no power of the map folds the image of an edge.
+This is the minimality argument of Bestvina and Handel, with all folds done in one step.
 -/
 
 @[expose] public section

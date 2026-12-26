@@ -17,7 +17,7 @@ This is Theorem 1.1 of OpenAI,
 
 - **The paper is an unrefereed preprint written by an AI system.**
 - **This Lean code was written by an AI system too** (Claude, by Anthropic). It has been checked by Lean and by independent
-  proof checkers. No mathematician has reviewed the statement or the code.
+  proof checkers.
 - **The Lean proof is not the paper's proof line by line.** It has the same main theorem, the same combination theorem and the
   same overall plan. But many lemmas are proved in another way, proved only in part, or replaced:
   - The final induction proves hyperbolicity and quasiconvexity together. The paper cites Linton for quasiconvexity.

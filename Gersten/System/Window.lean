@@ -98,8 +98,8 @@ private lemma nonempty_equiv_inFrame (hf : Function.Injective f) {h : G}
   · obtain ⟨x, hx, h⟩ := mem_inFrame.mp hy
     exact ⟨x, hx, h.symm⟩
 
-/-- `ann:frames`. The stabilizer in `S` of a neighbour of the edge `h * F` is the intersection of a
-conjugate of `S` with the overlap of the edge group and its neighbour. -/
+/-- Part of `ann:frames`. The stabilizer in `S` of a neighbour of the edge `h * F` is the
+intersection of a conjugate of `S` with the overlap of the edge group and its neighbour. -/
 private lemma nonempty_equiv_inf (hf : Function.Injective f) {h : G} {S : Subgroup (FreeGroup ι)}
     (hS : S ≤ edgeStab (h : G ⧸ f.range)) (p : FreeGroup ι) :
     Nonempty (↥(S ⊓ edgeStab ((h * f p * u : G) : G ⧸ f.range)) ≃*

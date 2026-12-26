@@ -6,8 +6,8 @@ public import Gersten.Tree.Near
 /-!
 # Finite failure of an expanding return
 
-This file proves a variant of `exp:trimming` and the first half of `exp:finite-failure`. Lines of
-the support that follow a long segment of the path stabilizer `M` are moved by the return map. The
+This file proves a replacement for `exp:trimming` and a part of `exp:finite-failure`. Lines of the
+support that follow a long segment of the path stabilizer `M` are moved by the return map. The
 segment grows by a factor of at least two and the measure does not drop, so at some time a line of
 the support leaves the domain of the return map. The paper finds a periodic axis at this point; we
 do this later, in the two places where it is used.
@@ -79,9 +79,9 @@ lemma exists_near_one (hθ : Function.Injective θ) (Q : ℕ) : ∃ D, ∀ r, �
   obtain ⟨v, -, hv⟩ := (hD _ _).2 w hw''
   exact ⟨θ v, ⟨v, rfl⟩, by rwa [len_comm]⟩
 
-/-- `exp:trimming`, for segments. If a line passes near the ends of the image of a segment, then it
-passes near the image of the rest of the segment, except for a bounded part at both ends. The new
-bound `Q` does not depend on the old one. -/
+/-- A replacement for `exp:trimming`, for segments. If a line passes near the ends of the image of a
+segment, then it passes near the image of the rest of the segment, except for a bounded part at both
+ends. The new bound `Q` does not depend on the old one. -/
 lemma exists_trim (hθ : Function.Injective θ) : ∃ Q, ∀ C, ∃ R, ∀ (p : Flow ι × Flow ι)
     (x y z : FreeGroup κ), z ∈ hull (ofVertex x) (ofVertex y) → R ≤ len x z → R ≤ len y z →
       Near C p (θ x) → Near C p (θ y) → Near Q p (θ z) := by
@@ -317,10 +317,11 @@ private lemma IsReturn.exists_step (hS : IsSystem f t height) (hμ : IsStationar
       have ey := hy₂ ▸ hC p _ hpy
       exact ⟨hR _ _ _ _ hx' h1 h2 ex ey, hR _ _ _ _ hy' h3 h4 ex ey⟩
 
-/-- `exp:finite-failure`. Follow a segment of the path stabilizer that is expanded by the return
-map `γ`, and suppose that some line of the support passes near it. At some time `n` the segment has
-grown by a factor of at least `2 ^ n`, and some line of the support near it leaves the domain of
-the return map. The segment stays on the image under `γ ^ n` of each line that contains it. -/
+/-- Part of `exp:finite-failure`. Follow a segment of the path stabilizer that is expanded by the
+return map `γ`, and suppose that some line of the support passes near it. At some time `n` the
+segment has grown by a factor of at least `2 ^ n`, and some line of the support near it leaves the
+domain of the return map. The segment stays on the image under `γ ^ n` of each line that contains
+it. -/
 theorem IsReturn.exists_fails (hS : IsSystem f t height) (hμ : IsStationary f t μ)
     (hE : IsPath f t E) (hR : IsReturn μ E a ha β q v l) (Q₁ : ℕ) :
     ∃ Q ≥ Q₁, ∃ L : ℕ, ∀ γ, (γ = β ∨ γ = β⁻¹) → ∀ x y, L ≤ len x y →
