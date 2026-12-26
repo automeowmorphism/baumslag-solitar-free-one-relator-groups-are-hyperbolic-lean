@@ -14,6 +14,20 @@ automatic groups* (1992).
 - The proof ends in [`Gersten/Conjecture.lean`](Gersten/Conjecture.lean). It has no `sorry`, and uses only the axioms
   `propext`, `Classical.choice` and `Quot.sound`.
 
+## Where the proof comes from
+
+The proof is from OpenAI's preprint. The Lean proof follows its overall plan and changes many of the steps.
+It also uses theorems of earlier authors:
+
+- Magnus: the Freiheitssatz.
+- Newman: the spelling theorem.
+- Collins: intersections of Magnus subgroups and of their conjugates.
+- Linton: strong inertia of these intersections.
+- Bestvina and Feighn, and Kapovich: annular flaring implies that the group is hyperbolic.
+- Brinkmann: an automorphism of a free group of finite rank with no periodic conjugacy classes is expanding.
+
+[`DIFFERENCES.md`](DIFFERENCES.md#the-cited-theorems) says how each one is stated and proved here.
+
 ## What to know before relying on this
 
 - **The paper is an unrefereed preprint written by an AI system.**
@@ -33,6 +47,25 @@ automatic groups* (1992).
 - **Not formalized:** the paper's Theorem 1.2 on Magnus subgraphs, and its corollary on virtually free-by-cyclic groups.
 
 [`DIFFERENCES.md`](DIFFERENCES.md) goes through the paper label by label.
+
+## The main steps
+
+Numbers are those of the preprint. File names are relative to [`Gersten/`](Gersten), and names of theorems are relative to
+the namespace `Gersten`. In the last column, "same" means the same statement up to phrasing, "part" means that only the part
+that is needed is proved, and "different route" means that another statement or another argument takes its place.
+
+| Step | Preprint | File | Theorem | Compared with the preprint |
+|---|---|---|---|---|
+| Nonflaring annuli give a sequence of currents | Proposition 3.12 | [`Annulus/Trajectory.lean`](Gersten/Annulus/Trajectory.lean) | `exists_isTrajectory` | part |
+| There is a stationary current | Proposition 4.5 | [`System/Stationary.lean`](Gersten/System/Stationary.lean) | `IsTrajectory.exists_isStationary` | part |
+| Returns along carriers | Proposition 5.6 | [`System/PathGroup.lean`](Gersten/System/PathGroup.lean) | `IsSystem.exists_return` | different route |
+| The support has no periodic line | Proposition 6.8 | [`System/Periodic.lean`](Gersten/System/Periodic.lean) | `IsStationary.smul_ne` | same |
+| Finitely many special rays | Lemma 7.1 | [`System/Special.lean`](Gersten/System/Special.lean) | `IsStationary.finite_specialEnds`, `IsStationary.nonempty_specialEnds` | same |
+| The final contradiction | Sections 7.2 and 7.3 | [`System/Ray.lean`](Gersten/System/Ray.lean) | `IsStationary.false` | different route |
+| Combination theorem | Theorem 3.1 | [`CombinationProof.lean`](Gersten/CombinationProof.lean) | `combination` | same |
+| Magnus splitting | Lemma 8.3 | [`External/Quasiconvex/Split.lean`](Gersten/External/Quasiconvex/Split.lean) | `exists_split` | different route |
+| Induction on complexity | Proposition 8.4 | [`External/Quasiconvex/Induction.lean`](Gersten/External/Quasiconvex/Induction.lean) | `isHyperbolic_and_isWordQuasiconvex_letterSubgroup` | different route |
+| Gersten's conjecture | Theorem 1.1 | [`Conjecture.lean`](Gersten/Conjecture.lean) | `conjecture` | same |
 
 ## Build
 
