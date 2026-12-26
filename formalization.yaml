@@ -6,7 +6,8 @@ project:
   description: >-
     A Lean 4 proof of Gersten's conjecture on one-relator groups: if X is a finite set, r is an element of the
     free group F(X), and G = ⟨X | r⟩ has no subgroup isomorphic to a Baumslag–Solitar group
-    BS(m, n) = ⟨a, t | t a^m t⁻¹ = a^n⟩ with m and n nonzero integers, then G is word-hyperbolic. Trivial relators
+    BS(m, n) = ⟨a, t | t a^m t⁻¹ = a^n⟩ with m and n nonzero integers, then G is word-hyperbolic. The usual form of the
+    conjecture, which excludes only the groups BS(1, n) with n nonzero, is proved too. Trivial relators
     and proper powers are included. This is Theorem 1.1 of an unrefereed, AI-written preprint by OpenAI (25
     September 2026). The Lean proof was written by an AI system and is checked by Lean. It follows
     the plan of the preprint but is not a line-by-line check of it: many lemmas are proved in another way, proved
@@ -128,6 +129,15 @@ sources:
     type: "paper"
     relationship: "adapts"
     note: "The proof of Newman's spelling theorem follows this article, with changes."
+  - title: "Algebraically hyperbolic groups"
+    authors:
+      - "Giles Gardam"
+      - "Dawid Kielak"
+      - "Alan D. Logan"
+    id: "arXiv:2112.01331"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "Lemma 2.10, that every BS(m, n) contains some BS(1, k), proved with Britton's lemma."
   - title: "Relative hyperbolicity of one-relator groups and their Baumslag–Solitar subgroups"
     authors:
       - "Olga Kharlampovich"
@@ -156,9 +166,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Theorem 1.1 of the preprint, with no extra hypothesis. Not formalized: Theorem 1.2 on Magnus subgraphs, the
-    corollary on virtually free-by-cyclic groups, and the equivalence with the common version that excludes only the
-    groups BS(1, n), which implies the version proved here. Many lemmas of the preprint are formalized only in part or replaced.
+    Theorem 1.1 of the preprint, with no extra hypothesis, and the usual form of the conjecture, which excludes only the
+    groups BS(1, n) with n nonzero. Not formalized: Theorem 1.2 on Magnus subgraphs, and the
+    corollary on virtually free-by-cyclic groups. Challenge.lean only states the theorems, with
+    two sorrys that the count below leaves out. Many lemmas of the preprint are formalized only in part or replaced.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -166,7 +177,7 @@ status:
 automation:
   methods:
     - method: "autonomous"
-      models: ["Claude Opus 5.6"]
+      models: ["Claude Opus 5.6", "GPT-6.3 Astra"]
       framework: "Claude Code"
       tool_setup: >-
         One main agent with subagents, Lean 4.37.0, mathlib, Tau Ceti and PaperLib. The agents wrote the statement, the
@@ -181,23 +192,26 @@ automation:
         native_decide or weakened statements.
   spend_usd: "not tracked"
   notes: >-
-    A person set the goal, the rules and the fidelity requirements for the statement. All Lean code was written by the AI
-    system.
+    A person set the goal, the rules and the fidelity requirements for the statement. Claude wrote the Lean code. GPT-6.3
+    Astra drafted the statement of the usual form.
 
 fidelity:
   divergences: >-
     Statement: hyperbolicity is Gromov's four-point condition on the word metric of some finite generating family, and the
     preprint uses thin triangles, which is equivalent. Proof: it differs from the preprint in many steps, among them the
     final induction, the Magnus splitting and the carriers, and it proves the cited theorems mostly by other routes.
-    DIFFERENCES.md lists the differences for each label of the preprint.
+    DIFFERENCES.md compares the two proofs, one numbered result of the preprint at a time.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Opus 5.6 (separate agents that had not written the statement)"
+    - "GPT-6.3 Astra"
   notes: >-
     An agent that saw only the statement and the preprint compared them and found no difference in meaning. Two others
-    compared the Lean proof with the preprint label by label. The folder StatementTests proves in Lean that the definition of
+    compared the Lean proof with the preprint label by label. GPT-6.3 Astra was asked for gaps between the Lean statements,
+    the preprint's Theorem 1.1, the usual form of the conjecture and the README, and checked the documentation against the
+    Lean statements. It found no mathematical gap, and its justified corrections to the documentation were made. The folder StatementTests proves in Lean that the definition of
     hyperbolic agrees with thin triangles for every finite generating set, that it holds for finite groups and ℤ and
     fails for ℤ², and that the hypothesis of the theorem holds for ⟨a | 1⟩ = ℤ and fails for the groups BS(m, n).
 
@@ -209,5 +223,10 @@ alignment:
       module: "Gersten.Conjecture"
       status: "proved"
       note: "Same statement, up to the equivalent definition of hyperbolic."
+    - source: "Section 1, the customary formulation, which excludes only the groups BS(1, n)"
+      lean: "Gersten.usualConjecture"
+      module: "Gersten.Conjecture"
+      status: "proved"
+      note: "Follows from Gersten.conjecture, because every BS(m, n) with m and n nonzero contains some BS(1, k) with k nonzero."
 
 acknowledgements: "Lean, mathlib, Tau Ceti and PaperLib."

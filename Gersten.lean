@@ -36,4 +36,12 @@ def Conjecture : Prop :=
       ¬ ∃ f : BaumslagSolitar m n →* PresentedGroup {r}, Function.Injective f) →
     IsHyperbolic (PresentedGroup {r})
 
+/-- **Gersten's conjecture** in its usual form: a finitely generated one-relator group with no subgroup
+isomorphic to `BS(1, n)`, for any nonzero integer `n`, is hyperbolic. -/
+def UsualConjecture : Prop :=
+  ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    (∀ n : ℤ, n ≠ 0 →
+      ¬ ∃ f : BaumslagSolitar 1 n →* PresentedGroup {r}, Function.Injective f) →
+    IsHyperbolic (PresentedGroup {r})
+
 end Gersten

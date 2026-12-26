@@ -1,6 +1,7 @@
 module
 
 public import Gersten.External
+import Gersten.BaumslagSolitar
 import Gersten.External.Brinkmann.Top
 import Gersten.External.Collins.Main
 import Gersten.External.Dehn
@@ -41,5 +42,13 @@ theorem conjecture : Conjecture := by
     refine (isHyperbolic_and_isWordQuasiconvex_letterSubgroup brinkmannExpansion collinsIntersection
       collinsConjugate hX ?_).1.congr f
     exact BSFree.of_injective hBS (e.toMonoidHom.comp f.toMonoidHom) (e.injective.comp f.injective)
+
+/-- Gersten's conjecture in its usual form: a one-relator group without subgroups `BS(1, n)`, `n ≠ 0`, is
+hyperbolic. -/
+theorem usualConjecture : UsualConjecture := by
+  intro X _ r h
+  refine conjecture X r fun m n hm hn ⟨f, hf⟩ ↦ ?_
+  obtain ⟨k, hk, g, hg⟩ := exists_baumslagSolitar_one hm hn
+  exact h k hk ⟨f.comp g, hf.comp hg⟩
 
 end Gersten

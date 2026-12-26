@@ -18,14 +18,14 @@ The definitions use only mathlib.
 * `BaumslagSolitar m n`: the group `⟨a, t | t aᵐ t⁻¹ = aⁿ⟩`.
 * `Conjecture`: the theorem as a proposition. The set `X` is finite and may be empty. The relator `r` is
   arbitrary: it may be trivial or a proper power. All nonzero `m` and `n`, of either sign, are excluded.
-
-The conjecture is often stated with only the groups `BS(1, n)` excluded. That version implies this
-one at once. The paper calls the two equivalent, but the converse is not proved here.
+* `UsualConjecture`: the usual form of the conjecture, with only the groups `BS(1, n)` excluded, for nonzero
+  `n` of either sign. It excludes fewer groups, so it implies `Conjecture` at once. The two are equivalent, because
+  every `BS(m, n)` with nonzero `m` and `n` contains some `BS(1, k)` with `k ≠ 0`.
 
 The proof follows the plan of the paper but is not a line-by-line check of it. Many lemmas are
 proved in another way, proved only in part, or replaced. The published theorems that the proof uses
-are proved too, mostly by other routes than in the original articles. `DIFFERENCES.md` has the full
-list.
+are proved too, mostly by other routes than in the original articles. `DIFFERENCES.md` compares the
+two proofs, one numbered result of the paper at a time.
 -/
 
 @[expose] public section
@@ -56,6 +56,19 @@ def Conjecture : Prop :=
 /-- **Gersten's conjecture** holds: if the group `⟨X | r⟩`, with `X` finite, has no subgroup isomorphic to
 `BS(m, n)` for any nonzero integers `m` and `n`, then it is hyperbolic. -/
 theorem conjecture : Conjecture := by
+  sorry
+
+/-- **Gersten's conjecture** in its usual form: a finitely generated one-relator group with no subgroup
+isomorphic to `BS(1, n)`, for any nonzero integer `n`, is hyperbolic. -/
+def UsualConjecture : Prop :=
+  ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    (∀ n : ℤ, n ≠ 0 →
+      ¬ ∃ f : BaumslagSolitar 1 n →* PresentedGroup {r}, Function.Injective f) →
+    IsHyperbolic (PresentedGroup {r})
+
+/-- **Gersten's conjecture** holds in its usual form: if the group `⟨X | r⟩`, with `X` finite, has no
+subgroup isomorphic to `BS(1, n)` for any nonzero integer `n`, then it is hyperbolic. -/
+theorem usualConjecture : UsualConjecture := by
   sorry
 
 end Gersten

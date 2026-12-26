@@ -173,7 +173,7 @@ section BaumslagSolitar
 variable {G : Type*} [Group G]
 
 /-- A criterion for a subgroup `BS(1, n)`. -/
-private lemma exists_baumslagSolitar {x t : G} {n : ℤ} (hx : ∀ k : ℤ, x ^ k = 1 → k = 0)
+lemma exists_baumslagSolitar {x t : G} {n : ℤ} (hx : ∀ k : ℤ, x ^ k = 1 → k = 0)
     (ht : ∀ j k : ℤ, t ^ j = x ^ k → j = 0) (h : t * x * t⁻¹ = x ^ n) :
     ∃ f : BaumslagSolitar 1 n →* G, Function.Injective f := by
   let f : BaumslagSolitar 1 n →* G := PresentedGroup.toGroup (f := ![x, t]) (by
