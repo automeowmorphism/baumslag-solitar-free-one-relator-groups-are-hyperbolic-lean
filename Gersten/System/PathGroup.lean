@@ -9,7 +9,7 @@ import Gersten.System.Branches
 The paper passes to a subsequence of the cores of window stabilizers and keeps the edges whose
 labels stay bounded (`car:small-graph`). We work with two-sided paths directly. A path at which the
 hulls of all its window stabilizers branch is a natural vertex of the limit graph. There are only
-finitely many, and this replaces `car:finite-carriers` and gives the return map of `car:return`.
+finitely many. This replaces `car:finite-carriers`, and gives a replacement for `car:return`.
 -/
 
 public section

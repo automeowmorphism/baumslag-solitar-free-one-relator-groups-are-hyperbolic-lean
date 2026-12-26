@@ -302,7 +302,7 @@ private lemma Preserves.congr (hμ : μ.IsLine) {h h' : G} (H : Preserves f μ h
   obtain ⟨q, rfl⟩ := exists_eq_mul e
   simpa using H.mul hμ 1 q
 
-/-- The conclusion of `stat:transfers` for the edge `s` of the window `E`. -/
+/-- The equality of restricted currents in `stat:transfers`, for the edge `s` of the window `E`. -/
 private def PreservesEdge (μ : Current ι) (l r : ℕ) (E : ℤ → G ⧸ f.range) (s : ℤ) : Prop :=
   ∀ ⦃h : G⦄, E s = h → ∀ ⦃k : ℕ⦄ ⦃a b : FreeGroup (Fin k) →* FreeGroup ι⦄
     (ha : Function.Injective a) (hb : Function.Injective b),
@@ -574,8 +574,8 @@ private lemma mem_closure_of_ae {p} (hp : p ∈ supportLines μ) {A : Set (Flow 
   exact fun hqA ↦ hne ⟨q, hq, hqA⟩
 
 
-/-- Every line in the support has a trajectory. For almost every line this is `stat:windows`, and
-the other lines are limits of these. -/
+/-- Every line in the support has a trajectory. For almost every line this is part of
+`stat:windows`, and the other lines are limits of these. -/
 theorem IsStationary.exists_isTrajectoryOf (hS : IsSystem f t height) (hμ : IsStationary f t μ)
     {p : Flow ι × Flow ι} (hp : p ∈ supportLines μ) :
     ∃ E : ℤ → G ⧸ f.range, IsTrajectoryOf t μ E p := by

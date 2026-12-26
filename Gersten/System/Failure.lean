@@ -274,7 +274,7 @@ def Fails (μ : Current ι) (E : ℤ → G ⧸ f.range) (a : FreeGroup (Fin k) �
   ∃ p ∈ supportLines μ, Near Q p (a x) ∧ Near Q p (a y) ∧
     ¬(p.1 ∈ limitSet (windowStab q q E) ∧ p.2 ∈ limitSet (windowStab q q E))
 
-/-- One step of the return map, `exp:trimming`. -/
+/-- One step of the return map, in place of `exp:trimming`. -/
 private lemma IsReturn.exists_step (hS : IsSystem f t height) (hμ : IsStationary f t μ)
     (hE : IsPath f t E) (hR : IsReturn μ E a ha β q v l) (hγ : γ = β ∨ γ = β⁻¹) :
     ∃ Q₀, ∀ Q, ∃ R, ∀ x y x' y', x' ∈ hull (ofVertex (γ x)) (ofVertex (γ y)) →

@@ -6,10 +6,10 @@ public import Gersten.System.Repetition
 /-!
 # Atoms of currents
 
-This file proves the parts of `stat:atomic-axis` and `stat:finite-roots` that we use. Instead of the
-root of a periodic axis we record one of its ends, up to translation. An atom of a current is
-matched with an atom of the next current, and either the two atoms have the same mass or one of
-their ends lies in one of finitely many orbits.
+This file proves the part of `stat:atomic-axis` that we use, and a replacement for
+`stat:finite-roots`. Instead of the root of a periodic axis we record one of its ends, up to
+translation. An atom of a current is matched with an atom of the next current, and either the two
+atoms have the same mass or one of their ends lies in one of finitely many orbits.
 
 The paper gets from strong inertia that the off-diagonal intersections are cyclic. We read this off
 condition (i) of the restricted combination theorem.
@@ -51,8 +51,8 @@ private lemma Current.measure_smul_singleton (μ : Current ι) (g : FreeGroup ι
   ext x
   simp
 
-/-- Part of `stat:atomic-axis`. Atoms are periodic axes, and up to translation there are only
-finitely many axes that carry an atom of mass at least `m` in a current of mass at most `C`. -/
+/-- Part of `stat:atomic-axis`. The first end of an atom is rational. Up to translation, only
+finitely many ends belong to atoms of mass at least `m` in currents of mass at most `C`. -/
 lemma exists_finite_atoms (C : ℝ≥0) {m : ℝ≥0∞} (hm : m ≠ 0) : ∃ Ω : Set (Flow ι), Ω.Finite ∧
     ∀ (μ : Current ι) (p : Flow ι × Flow ι), μ.mass ≤ C → Flow.IsLine p → m ≤ μ.toMeasure {p} →
       p.1.IsRational ∧ ∃ g : FreeGroup ι, g • p.1 ∈ Ω := by
@@ -102,8 +102,9 @@ private lemma finite_limitSet (E : Subgroup (FreeGroup ι)) [IsCyclic E] :
   · rw [← Flow.setOf_smul_eq hg]
     exact Set.finite_of_ncard_ne_zero (by simp [Flow.ncard_setOf_smul_eq hg])
 
-/-- `stat:finite-roots`, part (ii). If the off-diagonal intersections of `E` are cyclic, then up to
-translation only finitely many ends lie in the limit sets of two different cosets of `E`. -/
+/-- A replacement for part (ii) of `stat:finite-roots`. If the off-diagonal intersections of `E`
+are cyclic, then up to translation only finitely many ends lie in the limit sets of two different
+cosets of `E`. -/
 private lemma exists_finite_overlap {E : Subgroup (FreeGroup ι)} (hE : E.FG)
     (h : ∀ x ∉ E, IsCyclic ↥(E ⊓ MulAut.conj x • E)) : ∃ Ω : Set (Flow ι), Ω.Finite ∧
       ∀ (ξ : Flow ι) (g g' : FreeGroup ι), ξ ∈ g • Flow.limitSet E → ξ ∈ g' • Flow.limitSet E →

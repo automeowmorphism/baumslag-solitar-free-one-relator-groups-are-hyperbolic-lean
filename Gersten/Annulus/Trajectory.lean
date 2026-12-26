@@ -148,7 +148,8 @@ private lemma exists_limit {φ : A ≃* B} {e : FreeGroup ι ≃* A} {D : Finset
     | pred s ih => rwa [Ne, hiff, sub_add_cancel]
   · exact le_of_tendsto (hμ' s).mass ((h s).mono fun _ h ↦ h.mass_le)
 
-/-- `ann:trajectory`, without the exponential lower bound. -/
+/-- Part of `ann:trajectory`. The normalization of the first current, the uniform bounds for one
+transition and the exponential lower bound are not stated. -/
 theorem exists_isTrajectory (hflare : AnnularFlaring) {H : Type} [Group H] {A B : Subgroup H}
     {φ : A ≃* B} {ι : Type} [Finite ι] [DecidableEq ι] (e : FreeGroup ι ≃* A)
     (h : IsRestricted A B φ) (hG : ¬IsHyperbolic (HNNExtension H A B φ)) :

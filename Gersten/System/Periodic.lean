@@ -241,7 +241,7 @@ private lemma exists_growth {l : ℝ} (hl : 4 < l)
   push_cast
   nlinarith [Nat.cast_nonneg (α := ℝ) K]
 
-/-- `exp:period-pullback`, applied `n` times. -/
+/-- Part of `exp:period-pullback`, applied `n` times. -/
 private lemma exists_pullback_iter {C : ℕ} (hC : ∀ {z : FreeGroup (Fin k)} {r s p q : Flow (Fin k)}
       {x : FreeGroup (Fin k)} {m : ℕ}, IsAxis z r s → x ∈ hull r s → x ∈ hull p q →
         z ^ (m + C) * x ∈ hull p q → ∃ y ∈ hull (r.map β⁻¹.toMonoidHom β⁻¹.injective)

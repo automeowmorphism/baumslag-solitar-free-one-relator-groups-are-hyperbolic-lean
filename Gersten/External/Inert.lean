@@ -7,8 +7,8 @@ import PaperLib.GroupTheory.OneRelator.Magnus
 /-!
 # Strong inertia from Collins's Theorem 1
 
-We prove the external input `LetterSubgroupInert`, Lemma 2.10 of Linton's *One-relator hierarchies*,
-from Collins's theorem on intersections of Magnus subgroups.
+We prove the external input `LetterSubgroupInert` from Collins's theorem on intersections of Magnus
+subgroups. It is the case that we use of Lemma 2.10 of Linton's *One-relator hierarchies*.
 -/
 
 public section

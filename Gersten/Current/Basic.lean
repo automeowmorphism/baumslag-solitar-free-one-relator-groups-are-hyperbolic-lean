@@ -158,7 +158,7 @@ lemma TendsTo.isLine [Finite ι] {α : Type*} {μ : α → Current ι} {u : Filt
     ((Flow.isClopen_setOf_apply 1 {none}).preimage continuous_fst) fun p hp ↦ .inl hp) ?_)
   exact tendsto_const_nhds.congr' (hμ.mono fun n hn ↦ ((μ n).isLine_iff.mp hn).symm)
 
-/-- Compactness, `ann:current-compactness`. Currents of bounded mass have a limit along any
+/-- Part of `ann:current-compactness`. Currents of bounded mass have a limit along any
 ultrafilter. -/
 theorem exists_tendsTo [Finite ι] {α : Type*} (u : Ultrafilter α) (μ : α → Current ι) {C : ℝ≥0}
     (hC : ∀ᶠ n in u, (μ n).mass ≤ C) : ∃ ν, TendsTo μ u ν := by

@@ -6,8 +6,8 @@ import TauCeti.GroupTheory.FreeGroup.Howson
 /-!
 # Finite windows
 
-This file proves `ann:window-bound`, `ann:distinct-paths` and `stat:window-finiteness`, and the
-bound on natural vertices from `car:window-cores`.
+This file proves `ann:window-bound` for aligned windows, `ann:distinct-paths` and
+`stat:window-finiteness`, and the bound on natural vertices from `car:window-cores`.
 -/
 
 public section
@@ -423,8 +423,8 @@ private lemma IsSystem.sum_out_le (hS : IsSystem f t height) (l r : ℕ) :
           intro q hq q' hq' y hy h
           rw [hinj hq hq' hy h]
 
-/-- `ann:window-bound`. The reduced ranks of the stabilizers of windows of one shape in different
-`F`-orbits add up to at most the reduced rank of `F`. -/
+/-- Part of `ann:window-bound`, for aligned windows. The reduced ranks of the stabilizers of windows
+of one shape in different `F`-orbits add up to at most the reduced rank of `F`. -/
 theorem IsSystem.sum_reducedRank_le (hS : IsSystem f t height) (T : Finset (ℤ → G ⧸ f.range))
     (hT : ∀ E ∈ T, IsWindow f t l r E)
     (horb : ∀ E ∈ T, ∀ E' ∈ T, ∀ x, (∀ s ∈ Set.Icc (-l : ℤ) r, f x • E s = E' s) → E = E') :

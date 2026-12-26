@@ -6,11 +6,11 @@ import Gersten.System.Lag
 /-!
 # A cylinder that cannot lose mass
 
-This file proves `ray:forcing` and the last step of `ann:combination`. The lines in the support
-that contain a long segment of the ray to a special end `ξ` are mapped to lines that contain a
-longer segment. So the lines that contain the whole ray have positive measure, which is impossible.
-The lines may contain the segment in either direction, so we do not have to keep track of
-orientations.
+This file proves parts of `ray:forcing` and the last step of `ann:combination`. The lines in the
+support that contain a long segment of the ray to a special end `ξ` are mapped to lines that contain
+a longer segment. So the lines that contain the whole ray have positive measure, which is
+impossible. The lines may contain the segment in either direction, so we do not have to keep track
+of orientations.
 -/
 
 public section
@@ -166,8 +166,8 @@ variable (h1 : 1 ∈ hull p₀.1 p₀.2)
 
 include h1
 
-/-- The first part of `ray:forcing`: the support lines that contain the end of the ray to `ξ`
-contain it from `ray ξ 1 n₀` on. -/
+/-- Part of `ray:forcing`: a support line that contains the ray to `ξ` from some vertex on also
+contains the vertex `ray ξ 1 n₀`. The paper assumes only that the line contains a long segment. -/
 private lemma IsStationary.exists_forall_ray_mem : ∃ n₀, ∀ s ≥ n₀, ∀ p ∈ supportLines μ,
     (∀ n ≥ s, ray p₀.2 1 n ∈ hull p.1 p.2) → ray p₀.2 1 n₀ ∈ hull p.1 p.2 := by
   obtain ⟨ξ₀, ξ⟩ := p₀

@@ -11,8 +11,9 @@ import Gersten.Pre.Quasiconvex
 
 If the HNN extension is not hyperbolic, then flaring fails, and there are annuli of any length whose
 central row grows while the end rows stay at most twice as long. This file takes the limit of the
-rows of such annuli, normalized by the length of the central row. It covers `ann:counterannuli` and
-`ann:finite-current-window`. The currents of words are carried by finite segments, so we do not need
+rows of such annuli, normalized by the length of the central row. It proves
+`ann:finite-current-window`. The annuli of `ann:counterannuli` are found inside the proof and have
+no separate statement. The currents of words are carried by finite segments, so we do not need
 `ann:capping`.
 -/
 

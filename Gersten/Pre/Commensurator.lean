@@ -8,8 +8,8 @@ import PaperLib.Geometry.Group.AcylindricalTrichotomy
 /-!
 # Elliptic elements commensurated by hyperbolic elements
 
-This file proves `pre:cyclic-commensurator`, and `pre:elliptic-commensurator` for the Bass–Serre
-tree of an HNN extension.
+This file proves `pre:cyclic-commensurator` for torsion-free groups, and
+`pre:elliptic-commensurator` for the Bass–Serre tree of an HNN extension.
 
 For the first result we do not use double cosets. A hyperbolic group acts acylindrically on its
 Cayley graph, the commensurator of `⟨c⟩` preserves the two boundary points fixed by `c`, and the
@@ -146,7 +146,8 @@ private lemma isCyclic_of_isVirtuallyCyclic {V : Type*} [Group V] (h : Group.IsV
   exact isCyclic_of_injective f ((injective_iff_map_eq_one _).mpr fun x hx ↦
     hpow hN₀ (congrArg Subtype.val hx))
 
-/-- `pre:cyclic-commensurator` -/
+/-- `pre:cyclic-commensurator`, for torsion-free groups. If every element of `K` conjugates some
+nontrivial power of `c` to a nontrivial power of `c`, then `K` is cyclic. -/
 theorem isCyclic_commensurator (hH : IsHyperbolic H) (htf : ∀ h : H, IsOfFinOrder h → h = 1)
     {c : H} (hc : c ≠ 1) (K : Subgroup H)
     (hK : ∀ g ∈ K, ∃ p q : ℤ, p ≠ 0 ∧ q ≠ 0 ∧ g * c ^ p * g⁻¹ = c ^ q) : IsCyclic K :=

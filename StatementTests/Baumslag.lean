@@ -158,7 +158,8 @@ theorem bs_one_one : Nonempty (BaumslagSolitar 1 1 ≃* Multiplicative ℤ × Mu
   · rintro ⟨x, y⟩
     exact ⟨_, hf x.toAdd y.toAdd⟩
 
-/-- The hypothesis fails for the relator of `BS(m, n)` itself, as it should. -/
+/-- The group with the relator of `BS(m, n)` contains `BS(m, n)`. So the hypothesis fails for it, as
+it should, if `m` and `n` are nonzero. -/
 theorem hypothesis_fails (m n : ℤ) : ∃ f : BaumslagSolitar m n →*
     PresentedGroup {(.of 1 * .of 0 ^ m * (.of 1)⁻¹ * (.of 0 ^ n)⁻¹ : FreeGroup (Fin 2))},
     Function.Injective f := ⟨MonoidHom.id _, Function.injective_id⟩

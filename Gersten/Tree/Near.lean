@@ -6,9 +6,9 @@ public import Gersten.Tree.LimitSet
 /-!
 # Points near a line
 
-We use pairs `p` of flows as lines, with vertex set `hull p.1 p.2`. This file has the estimates of
-`exp:transport` that we need: a vertex near a line stays near it under a pair of embeddings, and
-two vertices near a line have the middle of their connecting segment on the line.
+We use pairs `p` of flows as lines, with vertex set `hull p.1 p.2`. This file proves the part
+of `exp:transport` that we need: a vertex near a line stays near it under a pair of embeddings. It
+also proves that two vertices near a line have the middle of their connecting segment on the line.
 -/
 
 @[expose] public section
