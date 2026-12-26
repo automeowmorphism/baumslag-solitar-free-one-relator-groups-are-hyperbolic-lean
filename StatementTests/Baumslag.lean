@@ -1,6 +1,7 @@
 module
 
 public import Gersten
+import Gersten.BaumslagSolitar
 import Mathlib
 
 /-!
@@ -76,7 +77,8 @@ theorem not_embeds_int {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0)
 
 /-- The hypothesis holds for `⟨a | 1⟩ = ℤ`, an infinite group. -/
 theorem hypothesis_holds (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0) :
-    ¬∃ f : BaumslagSolitar m n →* PresentedGroup {(1 : FreeGroup (Fin 1))}, Function.Injective f := by
+    ¬∃ H : Subgroup (PresentedGroup {(1 : FreeGroup (Fin 1))}), Nonempty (H ≃* BaumslagSolitar m n) := by
+  rw [exists_subgroup_iff]
   rintro ⟨f, hf⟩
   let u : FreeGroup (Fin 1) →* Multiplicative ℤ := FreeGroup.lift fun _ ↦ .ofAdd 1
   have hu : Function.Injective u := by
@@ -160,8 +162,8 @@ theorem bs_one_one : Nonempty (BaumslagSolitar 1 1 ≃* Multiplicative ℤ × Mu
 
 /-- The group with the relator of `BS(m, n)` contains `BS(m, n)`. So the hypothesis fails for it, as
 it should, if `m` and `n` are nonzero. -/
-theorem hypothesis_fails (m n : ℤ) : ∃ f : BaumslagSolitar m n →*
-    PresentedGroup {(.of 1 * .of 0 ^ m * (.of 1)⁻¹ * (.of 0 ^ n)⁻¹ : FreeGroup (Fin 2))},
-    Function.Injective f := ⟨MonoidHom.id _, Function.injective_id⟩
+theorem hypothesis_fails (m n : ℤ) : ∃ H : Subgroup
+    (PresentedGroup {(.of 1 * .of 0 ^ m * (.of 1)⁻¹ * (.of 0 ^ n)⁻¹ : FreeGroup (Fin 2))}),
+    Nonempty (H ≃* BaumslagSolitar m n) := ⟨⊤, ⟨Subgroup.topEquiv⟩⟩
 
 end Gersten.StatementTests

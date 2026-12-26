@@ -1,6 +1,7 @@
 module
 
 public import Gersten
+import Gersten.BaumslagSolitar
 public import PaperLib.GroupTheory.Equations.GeodesicLanguage
 import Gersten.Conjecture
 import Gersten.Hyperbolic
@@ -75,7 +76,7 @@ theorem isHyperbolic_iff_slim_of {G : Type*} [Group G] {S : Set G} (hS : Group.I
 /-- A finite set in any universe gives nothing new. -/
 theorem conjecture_univ {X : Type*} [Finite X] (r : FreeGroup X)
     (h : ∀ m n : ℤ, m ≠ 0 → n ≠ 0 →
-      ¬∃ f : BaumslagSolitar m n →* PresentedGroup {r}, Function.Injective f) :
+      ¬∃ H : Subgroup (PresentedGroup {r}), Nonempty (H ≃* BaumslagSolitar m n)) :
     IsHyperbolic (PresentedGroup {r}) := by
   obtain ⟨k, ⟨e⟩⟩ := Finite.exists_equiv_fin X
   let E := PresentedGroup.equivPresentedGroup {r} e
@@ -84,8 +85,9 @@ theorem conjecture_univ {X : Type*} [Finite X] (r : FreeGroup X)
   have key : ∀ s : Set (FreeGroup (Fin k)), s = {FreeGroup.freeGroupCongr e r} →
       PresentedGroup {r} ≃* PresentedGroup s → IsHyperbolic (PresentedGroup {r}) := by
     rintro _ rfl E
-    refine (isHyperbolic_congr E).mpr (conjecture _ _ fun m n hm hn ⟨f, hf⟩ ↦ h m n hm hn ?_)
-    exact ⟨E.symm.toMonoidHom.comp f, E.symm.injective.comp hf⟩
+    refine (isHyperbolic_congr E).mpr (conjecture _ _ fun m n hm hn hH ↦ h m n hm hn ?_)
+    obtain ⟨f, hf⟩ := exists_subgroup_iff.mp hH
+    exact exists_subgroup_iff.mpr ⟨E.symm.toMonoidHom.comp f, E.symm.injective.comp hf⟩
   exact key _ hr E
 
 end Gersten.StatementTests

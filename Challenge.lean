@@ -10,17 +10,24 @@ public import Mathlib.Topology.MetricSpace.GromovProduct
 A one-relator group with no Baumslag–Solitar subgroup is hyperbolic. This is Theorem 1.1 of OpenAI,
 *Baumslag–Solitar-free one-relator groups are hyperbolic* (25 September 2026).
 
-The definitions use only mathlib.
+There are two forms of the conjecture. Both are proved in `Gersten/Conjecture.lean`, and this file only
+states them.
+
+* `Conjecture` excludes the groups `BS(m, n)`, for all nonzero integers `m` and `n`. This is Theorem 1.1 of
+  the paper.
+* `UsualConjecture` excludes only the groups `BS(1, n)`, for all nonzero integers `n`. This is the usual form.
+
+The usual form excludes fewer groups, so it implies the other at once. The two are equivalent, because every
+`BS(m, n)` with nonzero `m` and `n` contains some `BS(1, k)` with nonzero `k`. This is proved in
+`Gersten/BaumslagSolitar.lean`.
+
+In both, the set `X` is finite and may be empty, and the relator `r` is arbitrary: it may be trivial or a
+proper power. The definitions use only mathlib.
 
 * `IsHyperbolic`: the word metric of some finite generating family satisfies Gromov's four-point
   condition. The paper asks for uniformly thin geodesic triangles in a Cayley graph, which is
   equivalent.
 * `BaumslagSolitar m n`: the group `⟨a, t | t aᵐ t⁻¹ = aⁿ⟩`.
-* `Conjecture`: the theorem as a proposition. The set `X` is finite and may be empty. The relator `r` is
-  arbitrary: it may be trivial or a proper power. All nonzero `m` and `n`, of either sign, are excluded.
-* `UsualConjecture`: the usual form of the conjecture, with only the groups `BS(1, n)` excluded, for nonzero
-  `n` of either sign. It excludes fewer groups, so it implies `Conjecture` at once. The two are equivalent, because
-  every `BS(m, n)` with nonzero `m` and `n` contains some `BS(1, k)` with `k ≠ 0`.
 
 The proof follows the plan of the paper but is not a line-by-line check of it. Many lemmas are
 proved in another way, proved only in part, or replaced. The published theorems that the proof uses
@@ -49,9 +56,10 @@ abbrev BaumslagSolitar (m n : ℤ) : Type :=
 `BS(m, n)`, for any nonzero integers `m` and `n`, is hyperbolic. -/
 def Conjecture : Prop :=
   ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    let G := PresentedGroup {r}
     (∀ m n : ℤ, m ≠ 0 → n ≠ 0 →
-      ¬ ∃ f : BaumslagSolitar m n →* PresentedGroup {r}, Function.Injective f) →
-    IsHyperbolic (PresentedGroup {r})
+      ¬ ∃ H : Subgroup G, Nonempty (H ≃* BaumslagSolitar m n)) →
+    IsHyperbolic G
 
 /-- **Gersten's conjecture** holds: if the group `⟨X | r⟩`, with `X` finite, has no subgroup isomorphic to
 `BS(m, n)` for any nonzero integers `m` and `n`, then it is hyperbolic. -/
@@ -62,9 +70,10 @@ theorem conjecture : Conjecture := by
 isomorphic to `BS(1, n)`, for any nonzero integer `n`, is hyperbolic. -/
 def UsualConjecture : Prop :=
   ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    let G := PresentedGroup {r}
     (∀ n : ℤ, n ≠ 0 →
-      ¬ ∃ f : BaumslagSolitar 1 n →* PresentedGroup {r}, Function.Injective f) →
-    IsHyperbolic (PresentedGroup {r})
+      ¬ ∃ H : Subgroup G, Nonempty (H ≃* BaumslagSolitar 1 n)) →
+    IsHyperbolic G
 
 /-- **Gersten's conjecture** holds in its usual form: if the group `⟨X | r⟩`, with `X` finite, has no
 subgroup isomorphic to `BS(1, n)` for any nonzero integer `n`, then it is hyperbolic. -/

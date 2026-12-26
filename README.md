@@ -16,13 +16,15 @@ This is Theorem 1.1 of OpenAI,
 automatic groups* (1992).
 
 - **The proof is OpenAI's.** The preprint was written by an AI system and is unrefereed.
-- **The Lean code was written by Claude,** an AI system by Anthropic. The statement with BS(1, n) was drafted by GPT-6.3 Astra,
-  an AI system by OpenAI.
+- **The Lean code was written by Claude,** an AI system by Anthropic. The present wording of both statements was drafted by
+  GPT-6.3 Astra, an AI system by OpenAI.
 - **The proof uses theorems of earlier authors:** Magnus (the Freiheitssatz), Newman (the spelling theorem), Collins
   (intersections of Magnus subgroups and of their conjugates), Linton (strong inertia of these intersections), Bestvina and
   Feighn, and Kapovich (annular flaring implies hyperbolicity), and Brinkmann (expansion of atoroidal automorphisms of free
   groups). The Lean proofs of these theorems also use ideas of Bestvina and Handel, Howie and Short, McCool and Schupp,
   and Mineyev and Dicks.
+- **Another proof:** Kharlampovich and Miasnikov give [another proof](https://arxiv.org/abs/2612.24512) of the conjecture
+  (preprint, 15 December 2026), which adapts part of OpenAI's argument. It is not used here.
 - **It builds on** [mathlib](https://github.com/leanprover-community/mathlib4),
   [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
   [PaperLib](https://github.com/google-deepmind/formal-papers). The files in the folder [`PaperLib`](PaperLib/README.md) are

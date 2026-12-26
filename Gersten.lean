@@ -32,16 +32,18 @@ abbrev BaumslagSolitar (m n : ℤ) : Type :=
 `BS(m, n)`, for any nonzero integers `m` and `n`, is hyperbolic. -/
 def Conjecture : Prop :=
   ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    let G := PresentedGroup {r}
     (∀ m n : ℤ, m ≠ 0 → n ≠ 0 →
-      ¬ ∃ f : BaumslagSolitar m n →* PresentedGroup {r}, Function.Injective f) →
-    IsHyperbolic (PresentedGroup {r})
+      ¬ ∃ H : Subgroup G, Nonempty (H ≃* BaumslagSolitar m n)) →
+    IsHyperbolic G
 
 /-- **Gersten's conjecture** in its usual form: a finitely generated one-relator group with no subgroup
 isomorphic to `BS(1, n)`, for any nonzero integer `n`, is hyperbolic. -/
 def UsualConjecture : Prop :=
   ∀ (X : Type) [Finite X] (r : FreeGroup X),
+    let G := PresentedGroup {r}
     (∀ n : ℤ, n ≠ 0 →
-      ¬ ∃ f : BaumslagSolitar 1 n →* PresentedGroup {r}, Function.Injective f) →
-    IsHyperbolic (PresentedGroup {r})
+      ¬ ∃ H : Subgroup G, Nonempty (H ≃* BaumslagSolitar 1 n)) →
+    IsHyperbolic G
 
 end Gersten

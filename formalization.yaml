@@ -138,7 +138,7 @@ sources:
     type: "paper"
     relationship: "independently-proves"
     note: "Lemma 2.10, that every BS(m, n) contains some BS(1, k), proved with Britton's lemma."
-  - title: "Relative hyperbolicity of one-relator groups and their Baumslag–Solitar subgroups"
+  - title: "Relative hyperbolicity of one-relator groups, and their Baumslag–Solitar subgroups"
     authors:
       - "Olga Kharlampovich"
       - "Alexei Miasnikov"
@@ -193,7 +193,8 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     A person set the goal, the rules and the fidelity requirements for the statement. Claude wrote the Lean code. GPT-6.3
-    Astra drafted the statement of the usual form.
+    Astra drafted the present wording of both statements. The first wording used injective homomorphisms in place of
+    subgroups, and the two wordings are proved equivalent.
 
 fidelity:
   divergences: >-
@@ -208,7 +209,8 @@ review:
     - "Claude Opus 5.6 (separate agents that had not written the statement)"
     - "GPT-6.3 Astra"
   notes: >-
-    An agent that saw only the statement and the preprint compared them and found no difference in meaning. Two others
+    An agent that saw only the first wording of the statement and the preprint compared them and found no difference in
+    meaning. Two others
     compared the Lean proof with the preprint label by label. GPT-6.3 Astra was asked for gaps between the Lean statements,
     the preprint's Theorem 1.1, the usual form of the conjecture and the README, and checked the documentation against the
     Lean statements. It found no mathematical gap, and its justified corrections to the documentation were made. The folder StatementTests proves in Lean that the definition of

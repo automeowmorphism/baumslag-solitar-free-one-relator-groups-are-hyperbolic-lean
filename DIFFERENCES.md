@@ -16,8 +16,6 @@ excludes only the groups BS(1, n). The wording differs in these ways:
 - **Hyperbolic.** The paper asks for uniformly thin geodesic triangles in a Cayley graph. Lean asks for Gromov's
   four-point condition on the word metric of some finite generating family. The two are equivalent, for one
   finite generating set or for all of them.
-- **Subgroup.** "Contains a subgroup isomorphic to BS(m, n)" is "there is an injective homomorphism from
-  BS(m, n)".
 - **Finite set.** `X` is a finite type in the lowest universe. Finite types in other universes give the same
   groups.
 - **The usual form.** The conjecture is often stated with only the groups BS(1, n), n ≠ 0, excluded, for example
@@ -26,6 +24,9 @@ excludes only the groups BS(1, n). The wording differs in these ways:
   m, n ≠ 0 contains some BS(1, k) with k ≠ 0. Lean proves this in `Gersten/BaumslagSolitar.lean`, with Britton's lemma. If m or
   n is ±1, the group is itself of the form BS(1, k). Otherwise aⁿ and the commutator of a and t a t⁻¹ generate BS(1, 1).
   Their proof has the same idea, with a product in place of the commutator, and uses a graph of groups.
+
+The statements speak of subgroups isomorphic to BS(m, n), as the paper does. The proof uses injective homomorphisms from
+BS(m, n) instead, which is the same by `exists_subgroup_iff` in `Gersten/BaumslagSolitar.lean`.
 
 ## What is not formalized
 

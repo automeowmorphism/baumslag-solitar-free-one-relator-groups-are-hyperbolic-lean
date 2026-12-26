@@ -19,6 +19,13 @@ open HNNExtension Multiplicative
 
 namespace Gersten
 
+/-- `G` has a subgroup isomorphic to `K` if and only if there is an injective homomorphism from `K` to
+`G`. -/
+theorem exists_subgroup_iff {G K : Type*} [Group G] [Group K] :
+    (∃ H : Subgroup G, Nonempty (H ≃* K)) ↔ ∃ f : K →* G, Function.Injective f :=
+  ⟨fun ⟨H, ⟨e⟩⟩ ↦ ⟨H.subtype.comp e.symm.toMonoidHom, H.subtype_injective.comp e.symm.injective⟩,
+    fun ⟨f, hf⟩ ↦ ⟨f.range, ⟨(MonoidHom.ofInjective hf).symm⟩⟩⟩
+
 variable {m n : ℤ}
 
 private lemma zpow_injective (hm : m ≠ 0) :

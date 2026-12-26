@@ -25,7 +25,7 @@ namespace Gersten
 hyperbolic. -/
 theorem conjecture : Conjecture := by
   classical
-  intro ι _ r hBS
+  intro ι _ r _ hBS
   obtain ⟨s, hs, ⟨e⟩⟩ := exists_isCyclicallyReduced r
   refine IsHyperbolic.congr ?_ e
   by_cases h1 : s = 1
@@ -41,14 +41,16 @@ theorem conjecture : Conjecture := by
     let f := E.trans e'.symm
     refine (isHyperbolic_and_isWordQuasiconvex_letterSubgroup brinkmannExpansion collinsIntersection
       collinsConjugate hX ?_).1.congr f
-    exact BSFree.of_injective hBS (e.toMonoidHom.comp f.toMonoidHom) (e.injective.comp f.injective)
+    exact BSFree.of_injective (fun m n hm hn hf ↦ hBS m n hm hn (exists_subgroup_iff.mpr hf))
+      (e.toMonoidHom.comp f.toMonoidHom) (e.injective.comp f.injective)
 
 /-- Gersten's conjecture in its usual form: a one-relator group without subgroups `BS(1, n)`, `n ≠ 0`, is
 hyperbolic. -/
 theorem usualConjecture : UsualConjecture := by
-  intro X _ r h
-  refine conjecture X r fun m n hm hn ⟨f, hf⟩ ↦ ?_
+  intro X _ r _ h
+  refine conjecture X r fun m n hm hn hH ↦ ?_
+  obtain ⟨f, hf⟩ := exists_subgroup_iff.mp hH
   obtain ⟨k, hk, g, hg⟩ := exists_baumslagSolitar_one hm hn
-  exact h k hk ⟨f.comp g, hf.comp hg⟩
+  exact h k hk (exists_subgroup_iff.mpr ⟨f.comp g, hf.comp hg⟩)
 
 end Gersten
