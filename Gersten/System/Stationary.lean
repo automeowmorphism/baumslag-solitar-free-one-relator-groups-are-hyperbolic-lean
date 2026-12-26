@@ -10,8 +10,9 @@ import Mathlib.Order.Filter.AtTopBot.Interval
 /-!
 # A stationary current
 
-This file proves `stat:no-atoms` and `stat:stationary`. The bounded trajectory of currents is
-replaced by one current `μ` without atoms that is induced by one current `ν` in two ways.
+This file proves `stat:no-atoms` and the part of `stat:stationary` that we use. The bounded
+trajectory of currents is replaced by one current `μ` without atoms that is induced by one current
+`ν` in two ways.
 -/
 
 @[expose] public section

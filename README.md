@@ -23,9 +23,12 @@ This is Theorem 1.1 of OpenAI,
   - The final induction proves hyperbolicity and quasiconvexity together. The paper cites Linton for quasiconvexity.
   - The Magnus splitting is built in one way, not in two cases, and its geometric clauses are not stated.
   - Stabilizers of two-sided paths replace the paper's "small graph" and its carriers.
-- **The published theorems that the paper cites are proved here,** or in PaperLib, mostly by other routes than in the original
+- **The published theorems that the proof uses are proved here,** or in PaperLib, mostly by other routes than in the original
   articles, and some in a weaker form that is enough. This covers theorems of Brinkmann, Collins, Bestvina–Feighn, Kapovich,
-  Linton, Newman, and Magnus. Nothing here checks the original proofs.
+  Linton, Newman, and Magnus. Nothing here checks the original proofs. The other routes use ideas of Bestvina and Handel,
+  Howie and Short, and Mineyev and Dicks.
+- **The conjecture is often stated with only the groups BS(1, n) excluded.** That version assumes less, so it implies the one
+  proved here. The paper calls the two equivalent, but that is not formalized.
 - **Not formalized:** the paper's Theorem 1.2 on Magnus subgraphs, and its corollary on virtually free-by-cyclic groups.
 
 [`DIFFERENCES.md`](DIFFERENCES.md) goes through the paper label by label.

@@ -6,7 +6,7 @@ public import Gersten.System.Repetition
 /-!
 # Atoms of currents
 
-This file proves `stat:atomic-axis` and the parts of `stat:finite-roots` that we use. Instead of the
+This file proves the parts of `stat:atomic-axis` and `stat:finite-roots` that we use. Instead of the
 root of a periodic axis we record one of its ends, up to translation. An atom of a current is
 matched with an atom of the next current, and either the two atoms have the same mass or one of
 their ends lies in one of finitely many orbits.

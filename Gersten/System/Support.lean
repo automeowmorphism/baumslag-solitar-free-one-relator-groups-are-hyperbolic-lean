@@ -9,9 +9,9 @@ import TauCeti.GroupTheory.FreeGroup.Howson
 /-!
 # Trajectories of the lines in the support
 
-Let `μ` be a stationary current. This file proves `stat:transfers`, `stat:windows` and the first
-part of `car:window-cores`: every line in the support of `μ` follows a two-sided path, along which
-it is transferred to other lines in the support, and the transfers preserve `μ`.
+Let `μ` be a stationary current. This file proves the parts of `stat:transfers`, `stat:windows` and
+`car:window-cores` that we use: every line in the support of `μ` follows a two-sided path, along
+which it is transferred to other lines in the support, and the transfers preserve `μ`.
 -/
 
 @[expose] public section

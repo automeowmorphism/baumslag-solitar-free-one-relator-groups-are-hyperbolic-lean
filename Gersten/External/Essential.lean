@@ -12,6 +12,8 @@ Cayley tree, with finite quotient. We use an order on the free group that is inv
 sides. Then an edge kills at most one vertex, and if `A` is infinite, every vertex is killed. So the
 number of orbits of essential edges is the number of orbits of edges minus the number of orbits of
 vertices.
+
+The idea is due to Mineyev and Dicks, who used it for the Hanna Neumann conjecture.
 -/
 
 @[expose] public section

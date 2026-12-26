@@ -6,11 +6,11 @@ public import Gersten.Tree.Near
 /-!
 # Finite failure of an expanding return
 
-This file proves `exp:trimming` and `exp:finite-failure`. Lines of the support that follow a long
-segment of the path stabilizer `M` are moved by the return map. The segment grows by a factor of at
-least two and the measure does not drop, so at some time a line of the support leaves the domain of
-the return map. The paper finds a periodic axis at this point; we do this later, in the two places
-where it is used.
+This file proves a variant of `exp:trimming` and the first half of `exp:finite-failure`. Lines of
+the support that follow a long segment of the path stabilizer `M` are moved by the return map. The
+segment grows by a factor of at least two and the measure does not drop, so at some time a line of
+the support leaves the domain of the return map. The paper finds a periodic axis at this point; we
+do this later, in the two places where it is used.
 -/
 
 @[expose] public section

@@ -5,8 +5,8 @@ unrefereed preprint. Labels are the LaTeX labels of the paper.
 
 **In short.** Lean proves the paper's main theorem, with nothing assumed. It follows the paper's overall plan, but
 it is not a line-by-line check of the paper's proof. Many lemmas are proved in a different way, proved only in
-part, or replaced. The published theorems that the paper cites are also proved here, mostly by other routes than
-in the original articles. A step that Lean goes around is neither confirmed nor refuted.
+part, or replaced. The published theorems that the proof uses are also proved, mostly by other routes than in the
+original articles. A step that Lean goes around is neither confirmed nor refuted.
 
 ## The statement
 
@@ -19,9 +19,11 @@ in the original articles. A step that Lean goes around is neither confirmed nor 
   BS(m, n)".
 - **Finite set.** `X` is a finite type in the lowest universe. Finite types in other universes give the same
   groups.
-- **The variant with BS(1, n).** Often only the groups BS(1, n) are excluded. The paper calls this equivalent and
-  cites Gardam, Kielak and Logan. Lean proves the paper's version, which excludes all BS(m, n) with m, n ≠ 0. The
-  equivalence is not formalized.
+- **The variant with BS(1, n).** The conjecture is often stated with only the groups BS(1, n) excluded, for example
+  in the survey of Linton and Nyberg-Brodda. That version looks stronger, because it assumes less, and it implies the
+  paper's version at once. The paper calls the two equivalent and cites Gardam, Kielak and Logan. Lean proves the
+  paper's version, which excludes all BS(m, n) with m, n ≠ 0. The converse, that a group with a subgroup BS(m, n)
+  also has a subgroup BS(1, k), is not formalized.
 
 ## What is not formalized
 
@@ -42,16 +44,19 @@ in the original articles. A step that Lean goes around is neither confirmed nor 
 
 ## The cited theorems
 
-All of them are proved, here or in [PaperLib](https://github.com/google-deepmind/formal-papers). None is assumed.
+These are the cited theorems that the proof of the main theorem uses. All of them are proved, here or in
+[PaperLib](https://github.com/google-deepmind/formal-papers). None is assumed. The paper cites other results for
+remarks and corollaries, and those are not formalized.
+
 "Weaker" means that Lean proves only what is needed.
 
 | Theorem | Lean statement | Lean proof |
 |---|---|---|
-| Brinkmann, atoroidal automorphisms expand | as published | Another route. Brinkmann uses improved relative train tracks. Lean uses induction on the rank and a train track map for one stratum. |
-| Collins, intersections with conjugates | as published, for finite alphabets | Another route: extreme edges of cells and chains in the Cayley graph. Like Collins, it uses induction on the relator. |
-| Collins, intersections | weaker: at most one extra generator, without the free product | Same proof as the previous one. The article with the original proof could not be obtained, so the routes were not compared. |
+| Brinkmann, atoroidal automorphisms expand | as published | Another route. Brinkmann uses improved relative train tracks. Lean uses induction on the rank and a train track map for one stratum. The train track map comes from the minimality argument of Bestvina and Handel (*Train tracks and automorphisms of free groups*, 1992). |
+| Collins, intersections with conjugates | as published, for finite alphabets | Another route: extreme edges of cells and chains in the Cayley graph. The extreme edges are an idea of Howie and Short (*Generalising Collins' Theorem*, 2023), who use pictures. Here it has an algebraic form. Like Collins, the proof uses induction on the relator. |
+| Collins, intersections | weaker: at most one extra generator, without the free product | Same proof as the previous one. The article with the original proof (Collins, *Intersections of Magnus subgroups of one-relator groups*, 2004) could not be obtained, so the routes were not compared. |
 | Bestvina–Feighn and Kapovich, annular flaring (`ann:external-flaring`) | special case: one vertex, one loop, free edge group of finite rank | Another route: minimal matchings and integrals over closed paths, without diagrams. |
-| Linton, strong inertia | the case that is used | Another route: a bi-invariant order and essential edges. |
+| Linton, strong inertia | the case that is used | Another route: a bi-invariant order and essential edges, as Mineyev and Dicks use them for the Hanna Neumann conjecture. It also uses the first theorem of Collins. |
 | Linton, quasiconvexity | as published, for finite alphabets | Another route. This separate statement is not used by the main theorem, which has quasiconvexity in its induction. |
 | Newman, McCool–Schupp, spelling theorem | weaker than the source | Follows McCool and Schupp, with other covers and with amalgams in place of an HNN extension. |
 | Finite Dehn presentations are hyperbolic (Bridson–Haefliger) | one direction | Dehn's algorithm bounds an integral over closed paths. The book could not be obtained and was not compared. |
@@ -117,7 +122,7 @@ Files are relative to `Gersten/`.
 | `car:finite-carriers` | replaced | `finite_setOf_branches` in `System/PathGroup.lean` | Finitely many paths branch at every level. Maximal carriers are not defined. |
 | `car:return` | replaced | `exists_return` in `System/PathGroup.lean` | A return for each path stabilizer, by the pigeonhole principle. |
 | `car:expansion` | part | `System/Return.lean` | Only the inequality for based words. The inequalities for cyclic words and for currents are not stated. |
-| `car:zero-mass` | stated | `Current/Length.lean`, `System/Return.lean` | Proved by counting, not with the inequality for currents. |
+| `car:zero-mass` | replaced | `Current/Length.lean`, `System/Return.lean` | For path stabilizers in place of maximal carriers. Proved by counting, not with the inequality for currents. |
 
 ### Expansion
 
@@ -126,12 +131,12 @@ Files are relative to `Gersten/`.
 | `exp:transport` | part | `Tree/Near.lean` | Only nearness. The part on order and separation is missing. |
 | `exp:trimming` | replaced | `System/Failure.lean` | Sets of lines near two points, in place of Borel sets of lines. |
 | `exp:finite-failure` | part | `System/Failure.lean` | Some nearby line leaves the domain. The axis of bounded period is found later, in `System/Competing.lean`. |
-| `exp:carrier-periodic` | stated | `System/Periodic.lean` | Two windows whose stabilizers meet in a cyclic group end the proof. |
+| `exp:carrier-periodic` | replaced | `System/Periodic.lean` | For path stabilizers in place of maximal carriers. Two windows whose stabilizers meet in a cyclic group end the proof. |
 | `exp:period-pullback` | part | `Tree/Axis.lean` | Primitive elements are not mentioned. |
 | `exp:periodic-labels` | none | | A pigeonhole argument in `System/Periodic.lean` does its work. |
 | `exp:carrier-period` | replaced | `System/Competing.lean` | Windows near the segment are counted. There is no fiber product of graphs. |
 | `exp:no-periodic` | stated | `System/Periodic.lean` | Same plan, other steps. |
-| `exp:support` | part | `System/Periodic.lean`, `System/Support.lean` | The first part is about path stabilizers and has no uniform bound. The other two parts are as in the paper. |
+| `exp:support` | part | `System/Periodic.lean`, `System/Support.lean`, `System/Special.lean` | The first part is about path stabilizers and has no uniform bound. The second part is as in the paper. In the third part the trajectory of a line is unique (`trajectory_unique`), but lifts to the cores are not mentioned. |
 
 ### Rays
 

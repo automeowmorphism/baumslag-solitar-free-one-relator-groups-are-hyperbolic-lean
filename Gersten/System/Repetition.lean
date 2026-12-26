@@ -8,9 +8,9 @@ import TauCeti.GroupTheory.HNNExtension.Basic
 /-!
 # Repetitions along a path
 
-This file proves `stat:repetition`. Consecutive rows of a trajectory give a link between two
-rational ends. If a chain of links returns to the orbit of its first end with the same sign, then
-the HNN extension has a Baumslag–Solitar subgroup.
+This file proves `stat:repetition` in the form that we use. Consecutive rows of a trajectory give a
+link between two rational ends. If a chain of links returns to the orbit of its first end with the
+same sign, then the HNN extension has a Baumslag–Solitar subgroup.
 
 The paper uses that the path in the Bass–Serre tree is reduced. We use that the word of the path is
 cyclically reduced, so that its powers are too long to be conjugate to elements of `H`.

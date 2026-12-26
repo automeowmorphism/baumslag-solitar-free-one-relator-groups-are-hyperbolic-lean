@@ -9,9 +9,9 @@ import Gersten.Current.Length
 # The return automorphism
 
 The stabilizer `M` of a periodic path carries an automorphism, conjugation by the element that
-translates the path. This file proves `car:expansion` and `car:zero-mass`: a power of the
-automorphism expands every element in one of the two directions, and therefore a stationary current
-gives no mass to the lines of `M`.
+translates the path. This file proves versions of `car:expansion` and `car:zero-mass` for `M`: a
+power of the automorphism expands every element in one of the two directions, and therefore a
+stationary current gives no mass to the lines of `M`.
 -/
 
 public section

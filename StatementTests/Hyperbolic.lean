@@ -43,7 +43,8 @@ theorem isHyperbolic_congr {G H : Type*} [Group G] [Group H] (e : G ≃* H) :
     IsHyperbolic G ↔ IsHyperbolic H := by
   rw [isHyperbolic_iff, isHyperbolic_iff, MulEquiv.isWordHyperbolicGroup_iff e]
 
-/-- The paper's definition: in a Cayley graph, geodesic triangles are uniformly thin. -/
+/-- The paper's definition, for triangles of vertices: in a Cayley graph, geodesic triangles are
+uniformly thin. -/
 theorem isHyperbolic_iff_slim {G : Type*} [Group G] : IsHyperbolic G ↔
     ∃ S : Set G, Group.IsFiniteSymmGenSet S ∧ (SimpleGraph.mulCayley S).IsRipsHyperbolic := by
   rw [isHyperbolic_iff]

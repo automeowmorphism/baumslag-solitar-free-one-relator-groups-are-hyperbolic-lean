@@ -10,8 +10,8 @@ project:
     and proper powers are included. This is Theorem 1.1 of an unrefereed, AI-written preprint by OpenAI (25
     September 2026). The Lean proof was written by an AI system, and no mathematician has reviewed it. It follows
     the plan of the preprint but is not a line-by-line check of it: many lemmas are proved in another way, proved
-    only in part, or replaced, and the final induction is different. The published theorems that the preprint
-    cites (of Brinkmann, Collins, Bestvina–Feighn, Kapovich, Linton, Newman and Magnus) are proved as well, in the
+    only in part, or replaced, and the final induction is different. The published theorems that the proof
+    uses (of Brinkmann, Collins, Bestvina–Feighn, Kapovich, Linton, Newman and Magnus) are proved as well, in the
     form that is needed and mostly by other routes than in the original articles. The file DIFFERENCES.md lists
     the differences.
   authors:
@@ -50,7 +50,16 @@ sources:
     id: "arXiv:math/9906008v3"
     type: "paper"
     relationship: "independently-proves"
-    note: "Theorem 1.1 is proved by another route."
+    note: "Theorem 1.1 is proved by another route, with a train track map for one stratum."
+  - title: "Train tracks and automorphisms of free groups"
+    authors:
+      - "Mladen Bestvina"
+      - "Michael Handel"
+    id: "doi:10.2307/2946562"
+    type: "paper"
+    location: "Annals of Mathematics 135 (1992), 1–51"
+    relationship: "adapts"
+    note: "The minimality argument for train track maps is used, in another form, in the proof of Brinkmann's theorem."
   - title: "Intersections of conjugates of Magnus subgroups of one-relator groups"
     authors:
       - "Donald J. Collins"
@@ -58,6 +67,22 @@ sources:
     type: "paper"
     relationship: "independently-proves"
     note: "Theorem 2 and a weaker form of Theorem 1, proved by another route. The article with the original proof of Theorem 1 could not be obtained."
+  - title: "Intersections of Magnus subgroups of one-relator groups"
+    authors:
+      - "Donald J. Collins"
+    id: "doi:10.1017/cbo9780511550706.009"
+    type: "paper"
+    location: "Groups: Topological, Combinatorial and Arithmetic Aspects, Cambridge University Press, 2004, 255–296"
+    relationship: "background"
+    note: "The original proof of Collins's Theorem 1. This article was not consulted."
+  - title: "Generalising Collins' Theorem"
+    authors:
+      - "James Howie"
+      - "Hamish Short"
+    id: "arXiv:2307.15397"
+    type: "paper"
+    relationship: "adapts"
+    note: "The proof of Collins's theorems uses its idea of maximal and minimal edges, in an algebraic form."
   - title: "Hyperbolic one-relator groups"
     authors:
       - "Marco Linton"
@@ -72,6 +97,14 @@ sources:
     type: "paper"
     relationship: "independently-proves"
     note: "The case of Lemma 2.10 (strong inertia) that is needed, proved by another route."
+  - title: "Submultiplicativity and the Hanna Neumann conjecture"
+    authors:
+      - "Igor Mineyev"
+    id: "doi:10.4007/annals.2012.175.1.11"
+    type: "paper"
+    location: "Annals of Mathematics 175 (2012), 393–414"
+    relationship: "adapts"
+    note: "The proof of strong inertia uses its idea of an order and essential edges, which Warren Dicks simplified."
   - title: "Addendum and correction to: A combination theorem for negatively curved groups"
     authors:
       - "Mladen Bestvina"
@@ -110,16 +143,20 @@ sources:
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
     relationship: "builds-on"
-    note: "PaperLib. It supplies the Freiheitssatz, torsion-freeness of one-relator groups and general facts on hyperbolic groups."
+    note: >-
+      PaperLib. It supplies the Freiheitssatz, the fact that a one-relator group is torsion-free when the relator is not a
+      proper power, general facts on hyperbolic groups, acylindrical actions, and a bi-invariant order on free groups.
   - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
     relationship: "builds-on"
-    note: "Tau Ceti. It supplies general facts on hyperbolic groups and Serre graphs. The statement does not depend on it."
+    note: >-
+      Tau Ceti. It supplies Serre graphs, Stallings foldings, Bass–Serre trees, graphs of groups and general facts on free
+      groups. The statement does not depend on it.
 
 status:
   scope: >-
     Theorem 1.1 of the preprint, with no extra hypothesis. Not formalized: Theorem 1.2 on Magnus subgraphs, the
-    corollary on virtually free-by-cyclic groups, and the equivalence with the version that excludes only the groups
-    BS(1, n). Many lemmas of the preprint are formalized only in part or replaced.
+    corollary on virtually free-by-cyclic groups, and the equivalence with the common version that excludes only the
+    groups BS(1, n), which implies the version proved here. Many lemmas of the preprint are formalized only in part or replaced.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -160,7 +197,7 @@ review:
     An agent that saw only the statement and the preprint compared them and found no difference in meaning. Two others
     compared the Lean proof with the preprint label by label. The folder StatementTests proves in Lean that the definition of
     hyperbolic agrees with thin triangles for every finite generating set, that it holds for finite groups and ℤ and
-    fails for ℤ², and that the hypothesis of the theorem holds for some one-relator groups and fails for others. No
+    fails for ℤ², and that the hypothesis of the theorem holds for ⟨a | 1⟩ = ℤ and fails for the groups BS(m, n). No
     human expert has reviewed the statement, the proof or the comparison.
 
 alignment:

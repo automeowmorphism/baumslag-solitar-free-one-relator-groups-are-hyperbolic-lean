@@ -8,9 +8,9 @@ import Gersten.Pre.Quasiconvex
 /-!
 # The bilateral trajectory of currents
 
-This file proves `ann:finite-types` and `ann:trajectory`. If the HNN extension is not hyperbolic,
-then there is a two-sided sequence of nonzero currents of bounded mass, and consecutive currents are
-related by transitions of finitely many types.
+This file proves the parts of `ann:finite-types` and `ann:trajectory` that we use. If the HNN
+extension is not hyperbolic, then there is a two-sided sequence of nonzero currents of bounded mass,
+and consecutive currents are related by transitions of finitely many types.
 -/
 
 public section

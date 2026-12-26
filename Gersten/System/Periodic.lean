@@ -6,7 +6,9 @@ import Gersten.System.Competing
 /-!
 # No periodic lines in the support
 
-This file proves `exp:carrier-periodic`, `exp:no-periodic` and `exp:support`.
+This file proves `exp:no-periodic` and the second part of `exp:support`. It also proves
+`exp:carrier-periodic` and the first part of `exp:support`, for path stabilizers in place of
+carriers.
 -/
 
 public section

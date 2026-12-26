@@ -6,8 +6,8 @@ public import Gersten.Tree.Rational
 /-!
 # Induction of currents along an injection
 
-This file proves `ann:current-induction`. We also show that induction sends the current of a word
-`c` to the current of its image.
+This file proves the part of `ann:current-induction` that we use. We also show that induction sends
+the current of a word `c` to the current of its image.
 -/
 
 @[expose] public section

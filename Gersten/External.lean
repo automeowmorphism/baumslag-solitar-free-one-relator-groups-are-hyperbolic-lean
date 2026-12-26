@@ -7,7 +7,7 @@ public import Mathlib.Data.List.Rotate
 /-!
 # External inputs
 
-The published theorems that the paper cites are stated here, each as a `Prop`. They are proved in the
+The published theorems that the proof uses are stated here, each as a `Prop`. They are proved in the
 folder `External`.
 -/
 

@@ -6,6 +6,9 @@ import Gersten.External.Collins.Selection
 
 /-!
 # Collins's theorems on letter subgroups
+
+The proof follows extreme edges of cells. This idea is from Howie and Short, *Generalising Collins'
+Theorem*, who use pictures. Here it has an algebraic form.
 -/
 
 public section

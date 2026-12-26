@@ -19,12 +19,13 @@ The definitions use only mathlib.
 * `Conjecture`: the theorem as a proposition. The set `X` is finite and may be empty. The relator `r` is
   arbitrary: it may be trivial or a proper power. All nonzero `m` and `n`, of either sign, are excluded.
 
-Often only the groups `BS(1, n)` are excluded. The paper calls that version equivalent. It is not proved
-here.
+The conjecture is often stated with only the groups `BS(1, n)` excluded. That version implies this one
+at once. The paper calls the two equivalent, but the converse is not proved here.
 
-The proof follows the plan of the paper but is not a line-by-line check of it. Many lemmas are proved in
-another way, proved only in part, or replaced. The published theorems that the paper cites are proved
-too, mostly by other routes than in the original articles. `DIFFERENCES.md` has the full list.
+The proof follows the plan of the paper but is not a line-by-line check of it. Many lemmas are
+proved in another way, proved only in part, or replaced. The published theorems that the proof uses
+are proved too, mostly by other routes than in the original articles. `DIFFERENCES.md` has the full
+list.
 -/
 
 @[expose] public section
