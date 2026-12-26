@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Gersten's conjecture: Baumslag–Solitar-free one-relator groups are hyperbolic"
+  description: >-
+    A Lean 4 proof of Gersten's conjecture on one-relator groups: if X is a finite set, r is an element of the
+    free group F(X), and G = ⟨X | r⟩ has no subgroup isomorphic to a Baumslag–Solitar group
+    BS(m, n) = ⟨a, t | t a^m t⁻¹ = a^n⟩ with m and n nonzero integers, then G is word-hyperbolic. Trivial relators
+    and proper powers are included. This is Theorem 1.1 of an unrefereed, AI-written preprint by OpenAI (25
+    September 2026). The Lean proof was written by an AI system, and no mathematician has reviewed it. It follows
+    the plan of the preprint but is not a line-by-line check of it: many lemmas are proved in another way, proved
+    only in part, or replaced, and the final induction is different. The published theorems that the preprint
+    cites (of Brinkmann, Collins, Bestvina–Feighn, Kapovich, Linton, Newman and Magnus) are proved as well, in the
+    form that is needed and mostly by other routes than in the original articles. The file DIFFERENCES.md lists
+    the differences.
+  authors:
+    - "Your Name"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Your Name"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F67", "20F05", "20E06", "20F65"]
+
+sources:
+  - title: "Baumslag–Solitar-free one-relator groups are hyperbolic"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Baumslag-Solitar-free-one-relator-groups-are-hyperbolic-September-25-2026"
+    type: "paper"
+    location: "OpenAI Math Release preprint, 25 September 2026, Theorem 1.1"
+    relationship: "adapts"
+    note: >-
+      Unrefereed preprint written by an AI system. The main theorem is the same. The proof follows the plan of the
+      preprint, but many steps are different. See DIFFERENCES.md.
+    author_endorsement: "not-contacted"
+  - title: "Problems on automatic groups"
+    authors:
+      - "S. M. Gersten"
+    id: "doi:10.1007/978-1-4613-9730-4_10"
+    type: "paper"
+    location: "Algorithms and Classification in Combinatorial Group Theory, MSRI Publications 23, Springer, 1992, 225–232"
+    relationship: "background"
+    note: "The origin of the question, as cited by the preprint (p. 228). This article was not consulted."
+  - title: "Hyperbolic automorphisms of free groups"
+    authors:
+      - "Peter Brinkmann"
+    id: "arXiv:math/9906008v3"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "Theorem 1.1 is proved by another route."
+  - title: "Intersections of conjugates of Magnus subgroups of one-relator groups"
+    authors:
+      - "Donald J. Collins"
+    location: "Geometry & Topology Monographs 14 (2008), 135–171"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "Theorem 2 and a weaker form of Theorem 1, proved by another route. The article with the original proof of Theorem 1 could not be obtained."
+  - title: "Hyperbolic one-relator groups"
+    authors:
+      - "Marco Linton"
+    id: "arXiv:2211.04371"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "The quasiconvexity of Magnus subgroups (Theorem 4.7, 4.8 on arXiv), proved by another route."
+  - title: "One-relator hierarchies"
+    authors:
+      - "Marco Linton"
+    id: "arXiv:2202.11324v3"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "The case of Lemma 2.10 (strong inertia) that is needed, proved by another route."
+  - title: "Addendum and correction to: A combination theorem for negatively curved groups"
+    authors:
+      - "Mladen Bestvina"
+      - "Mark Feighn"
+    location: "Journal of Differential Geometry 43 (1996), 783–788"
+    type: "paper"
+    relationship: "independently-proves"
+    note: "Only for HNN extensions with a free edge group of finite rank, in the algebraic form of Kapovich."
+  - title: "A non-quasiconvexity embedding theorem for hyperbolic groups"
+    authors:
+      - "Ilya Kapovich"
+    id: "arXiv:math/9704203v1"
+    type: "paper"
+    relationship: "background"
+    note: "The algebraic form of annular flaring (Definitions 4.1–4.4 and Theorem 4.5)."
+  - title: "On one relator groups and HNN extensions"
+    authors:
+      - "James McCool"
+      - "Paul E. Schupp"
+    location: "Journal of the Australian Mathematical Society 16 (1973), 249–256"
+    type: "paper"
+    relationship: "adapts"
+    note: "The proof of Newman's spelling theorem follows this article, with changes."
+  - title: "Relative hyperbolicity of one-relator groups and their Baumslag–Solitar subgroups"
+    authors:
+      - "Olga Kharlampovich"
+      - "Alexei Miasnikov"
+    id: "arXiv:2612.24512v1"
+    type: "paper"
+    location: "Preprint, 15 December 2026, Corollary 42.1"
+    relationship: "background"
+    note: >-
+      A more general theorem that gives another proof of Gersten's conjecture. It adapts a part of the OpenAI preprint.
+      It was not used here, and its proof was not checked.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+    relationship: "builds-on"
+    note: "PaperLib. It supplies the Freiheitssatz, torsion-freeness of one-relator groups and general facts on hyperbolic groups."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+    relationship: "builds-on"
+    note: "Tau Ceti. It supplies general facts on hyperbolic groups and Serre graphs. The statement does not depend on it."
+
+status:
+  scope: >-
+    Theorem 1.1 of the preprint, with no extra hypothesis. Not formalized: Theorem 1.2 on Magnus subgraphs, the
+    corollary on virtually free-by-cyclic groups, and the equivalence with the version that excludes only the groups
+    BS(1, n). Many lemmas of the preprint are formalized only in part or replaced.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One main agent with subagents, Lean 4.37.0, mathlib, Tau Ceti and PaperLib. The agents wrote the statement, the
+        proofs and the documentation from written instructions, and worked out other proofs where they left the
+        preprint.
+      cost:
+        wall_time: "about 6.5 hours on 26 December 2026, from the statement to the end of the proof"
+        spend_usd: "not tracked"
+        hardware: "one 12-core server for Lean"
+      prompting_notes: >-
+        The instructions fixed the definitions and the main statement in advance and did not allow axioms, sorry,
+        native_decide or weakened statements.
+  spend_usd: "not tracked"
+  notes: >-
+    A person set the goal, the rules and the fidelity requirements for the statement. All Lean code was written by the AI
+    system.
+
+fidelity:
+  divergences: >-
+    Statement: hyperbolicity is Gromov's four-point condition on the word metric of some finite generating family, and the
+    preprint uses thin triangles, which is equivalent. Proof: it differs from the preprint in many steps, among them the
+    final induction, the Magnus splitting and the carriers, and it proves the cited theorems mostly by other routes.
+    DIFFERENCES.md lists the differences for each label of the preprint.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (separate agents that had not written the statement)"
+  notes: >-
+    An agent that saw only the statement and the preprint compared them and found no difference in meaning. Two others
+    compared the Lean proof with the preprint label by label. The folder StatementTests proves in Lean that the definition of
+    hyperbolic agrees with thin triangles for every finite generating set, that it holds for finite groups and ℤ and
+    fails for ℤ², and that the hypothesis of the theorem holds for some one-relator groups and fails for others. No
+    human expert has reviewed the statement, the proof or the comparison.
+
+alignment:
+  namespace: "Gersten"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Gersten.conjecture"
+      module: "Gersten.Conjecture"
+      status: "proved"
+      note: "Same statement, up to the equivalent definition of hyperbolic."
+
+acknowledgements: "Lean, mathlib, Tau Ceti and PaperLib."

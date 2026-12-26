@@ -1,0 +1,26 @@
+name = "gersten"
+defaultTargets = ["Gersten", "Challenge", "Solution", "StatementTests"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+
+[[lean_lib]]
+name = "Gersten"
+globs = ["Gersten.*"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "StatementTests"
+globs = ["StatementTests.+"]
