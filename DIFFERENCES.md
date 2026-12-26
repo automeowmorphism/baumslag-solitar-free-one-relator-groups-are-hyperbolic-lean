@@ -46,7 +46,8 @@ original articles. A step that Lean goes around is neither confirmed nor refuted
 
 These are the cited theorems that the proof of the main theorem uses. All of them are proved, here or in
 [PaperLib](https://github.com/google-deepmind/formal-papers). None is assumed. The paper cites other results for
-remarks and corollaries, and those are not formalized.
+remarks and corollaries, and those are not formalized. The files in the folder `PaperLib` are copied unchanged from
+PaperLib and are not ours.
 
 "Weaker" means that Lean proves only what is needed.
 

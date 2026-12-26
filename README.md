@@ -7,7 +7,8 @@ This repository proves Gersten's conjecture on one-relator groups in Lean 4:
 
 This is Theorem 1.1 of OpenAI,
 [*Baumslag–Solitar-free one-relator groups are hyperbolic*](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Baumslag-Solitar-free-one-relator-groups-are-hyperbolic-September-25-2026)
-(25 September 2026). The question goes back to S. M. Gersten, *Problems on automatic groups* (1992).
+(25 September 2026), published without a Lean certificate. The question goes back to S. M. Gersten, *Problems on
+automatic groups* (1992).
 
 - The statement is in [`Challenge.lean`](Challenge.lean), and uses only mathlib.
 - The proof ends in [`Gersten/Conjecture.lean`](Gersten/Conjecture.lean). It has no `sorry`, and uses only the axioms
@@ -43,3 +44,6 @@ lake comparator
 
 The proof uses [mathlib](https://github.com/leanprover-community/mathlib4),
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers).
+
+The files in the folder [`PaperLib`](PaperLib/README.md) are not ours. They are copied unchanged from PaperLib, by The
+Formal Papers Authors, under the Apache License 2.0.

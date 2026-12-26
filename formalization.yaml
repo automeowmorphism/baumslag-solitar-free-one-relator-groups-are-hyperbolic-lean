@@ -146,6 +146,8 @@ related_formalizations:
     note: >-
       PaperLib. It supplies the Freiheitssatz, the fact that a one-relator group is torsion-free when the relator is not a
       proper power, general facts on hyperbolic groups, acylindrical actions, and a bi-invariant order on free groups.
+      The 88 files that are needed are copied unchanged into the folder PaperLib, under the Apache License 2.0. They are
+      by The Formal Papers Authors, not by the authors of this project.
   - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
     relationship: "builds-on"
     note: >-

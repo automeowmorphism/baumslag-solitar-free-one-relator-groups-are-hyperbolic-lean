@@ -7,13 +7,19 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.37.0"
 
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Gersten"
 globs = ["Gersten.*"]
+
+# 88 files copied unchanged from PaperLib. See PaperLib/README.md.
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
 
 [[lean_lib]]
 name = "Challenge"
