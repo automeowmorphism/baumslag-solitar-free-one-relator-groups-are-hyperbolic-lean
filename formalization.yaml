@@ -15,10 +15,10 @@ project:
     form that is needed and mostly by other routes than in the original articles. The file DIFFERENCES.md lists
     the differences.
   authors:
-    - "Your Name"
+    - "Hang Lu Su"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Your Name"
+    - "Hang Lu Su"
 
 classification:
   arxiv: ["math.GR"]
