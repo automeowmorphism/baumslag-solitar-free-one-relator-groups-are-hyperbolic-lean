@@ -1,5 +1,7 @@
 # Gersten's conjecture in Lean
 
+[Lean statement](Challenge.lean) · [Lean proof](Solution.lean)
+
 This repository proves Gersten's conjecture on one-relator groups in Lean 4:
 
 > Let X be a finite set and let r be an element of the free group F(X). If the group G = ⟨X | r⟩ contains no
